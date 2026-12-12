@@ -155,10 +155,11 @@ suspend cycles; the audio fix changes only the codec node.
   `wifi_disable.sh` -> OTG -> `wifi_enable.sh`.
 - `[verified]` WiFi returned after the switch; `wifi_monitor.service` is
   enabled/active and no blacklist leftovers remain.
-- `[not validated]` USB gadget mass-storage enumeration: binding
-  `ff300000.usb` left the UDC `not attached`; the PC did not enumerate a drive.
-  The port appears host-only on this V30, or it needs a different data-capable
-  cable/port. Host mode works; gadget mode is not validated.
+- `[not validated]` USB gadget mass-storage enumeration: two attempts (plain
+  FAT image and MBR+FAT partition) left the UDC `not attached`. The Arch PC
+  detected USB but no block device appeared. The OTG port appears host-only
+  for data, or the cable/port does not provide device-role CC/ID signaling.
+  Host mode works; gadget mode is not validated on this V30.
 - `[note]` The gadget wrapper's fallback restored WiFi;
   `wifi_monitor.service` is enabled/active and no blacklist leftovers remain.
 - `[note]` The DTB stays at `70cb8885`; no `vcc_host`/rumble change is needed.
@@ -194,6 +195,7 @@ suspend cycles; the audio fix changes only the codec node.
 - `docs/validation/cold-boot-matrix-final-2026-12-12.log` (final 10/10)
 - `docs/validation/suspend-matrix-final-2026-12-12.log` (final 3/3)
 - `docs/validation/otg-host-test-2026-12-12.log` (USB host / flash drive)
-- `docs/validation/otg-gadget-test-2026-12-12.log` (USB gadget attempt)
+- `docs/validation/otg-gadget-test-2026-12-12.log` (USB gadget, plain image)
+- `docs/validation/otg-gadget-test-partitioned-2026-12-12.log` (USB gadget, partitioned image)
 
 The raw logs were archived here and removed from `/boot` after validation.

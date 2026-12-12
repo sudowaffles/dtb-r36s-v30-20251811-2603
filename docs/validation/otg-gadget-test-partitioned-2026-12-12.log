@@ -1,0 +1,48 @@
+=== OTG gadget test start 2026-12-12T09:55:27-06:00 ===
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f
+--- create partitioned FAT image ---
+16+0 records in
+16+0 records out
+16777216 bytes (17 MB, 16 MiB) copied, 0.0409176 s, 410 MB/s
+Checking that no-one is using this disk right now ... OK
+
+Disk /home/ark/otg-gadget.img: 16 MiB, 16777216 bytes, 32768 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Created a new DOS (MBR) disklabel with disk identifier 0x5e6ddf74.
+/home/ark/otg-gadget.img1: Created a new partition 1 of type 'W95 FAT32 (LBA)' and of size 14 MiB.
+/home/ark/otg-gadget.img2: Done.
+
+New situation:
+Disklabel type: dos
+Disk identifier: 0x5e6ddf74
+
+Device                    Boot Start   End Sectors Size Id Type
+/home/ark/otg-gadget.img1       2048 30719   28672  14M  c W95 FAT32 (LBA)
+
+The partition table has been altered.
+loop=/dev/loop0
+mkfs.fat 4.2 (2021-01-31)
+--- disable wifi / switch port ---
+Removed '/etc/systemd/system/multi-user.target.wants/wifi_monitor.service'.
+--- create gadget ---
+udc=ff300000.usb
+ff300000.usb
+bound not attached
+udc_state=not attached
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 0bda:0179 Realtek Semiconductor Corp. RTL8188ETV Wireless LAN 802.11n Network Adapter
+--- waiting 60s for PC inspection ---
+
+--- restore wifi ---
+--- post wifi ---
+wlan0            UP             0c:c6:55:44:57:43 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Connected to 28:41:c6:96:77:60 (on wlan0)
+	SSID: @ikatan.kasih
+	freq: 2447.0
+	signal: -65 dBm
+	tx bitrate: 72.2 MBit/s
+=== OTG gadget test done 2026-12-12T09:58:43-06:00 ===
