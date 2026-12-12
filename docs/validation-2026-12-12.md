@@ -67,10 +67,13 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 - `[note]` The suspend test produced two `PM: suspend entry` lines; the first
   request was superseded by the systemd unit request, and the second completed
   the real suspend/resume cycle.
+- `[verified]` 3-cycle RTC-wake matrix passed on 2026-12-12: suspended for
+  3.962 s, 4.175 s, and 4.408 s; resume took about 409 ms each cycle.
+  `rtcwake` used `/dev/rtc0` (`rk808-rtc`), so no power-key press was needed.
 
 ## Cold-boot matrix
 
-- `[verified]` 11/11 cold boots passed on 2026-12-12; the 10-cycle gate is
+- `[verified]` 12/12 cold boots passed on 2026-12-12; the 10-cycle gate is
   passed.
 - `[verified]` Each boot had a unique `boot_id` and was logged 26-27 s after
   power-on.
@@ -91,7 +94,7 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Pending validation
 
-- Optional: continue cold-boot matrix to 30/30 (11/11 so far).
+- Optional: continue cold-boot matrix to 30/30 (12/12 so far).
 - dArkOS RE test.
 - Optional U-Boot DTB rebuild for 60 Hz.
 - Optional 78 Hz panel profile.
