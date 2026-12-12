@@ -2,8 +2,12 @@
 
 Board: R36S V30, 2025-11-18, PCB lot 2603
 Kernel: 4.4.189 vendor
-DTB: `/boot/rk3326-r36s-linux.dtb`, md5 `1a68a23a98a365b3485613aeb647859f`
+DTB: `/boot/rk3326-r36s-linux.dtb`, md5 `70cb88853ab51e64d95e7fa64aee066f`
 Build source: `src/rk3326-r36s-v30-2603.dts`
+
+Revision note: the cold-boot and suspend matrices were run on the pre-audio DTB
+`1a68a23a`. The audio fix changes only the codec node; the final DTB `70cb8885`
+booted successfully and passed the audible speaker test.
 
 ## Boot and display
 
@@ -51,11 +55,14 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Audio
 
-- `[verified]` `spk-ctl-gpios` parsed successfully; no `lookup for GPIO spk-ctl failed`.
 - `[verified]` No `Failed to add route` messages.
-- `[verified]` `speaker-test -c 2 -t sine -l 1 -D plughw:0,0` played both channels at 440 Hz.
-- `[pending]` Audible confirmation from the operator.
-- `[verified]` `hp-ctl` is still absent; headphone detect remains non-functional as before.
+- `[verified]` The stock-like path (`use-ext-amplifier`, `spk-mute-delay-ms=50`,
+  `volume-min-db=32`) drives the speaker.
+- `[verified]` Audible 440 Hz stereo test at volume 200; both channels played.
+- `[verified]` GPIO116 must stay unclaimed; forcing it high with
+  `spk-ctl-gpios` mutes the speaker.
+- `[verified]` `hp-ctl` is still absent; headphone detect remains non-functional
+  as before.
 
 ## Power, CPU, thermal, wireless
 
@@ -110,7 +117,6 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 - Optional: continue cold-boot matrix to 30/30 (13/13 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
-- Audible confirmation of the speaker test.
 
 ## Validation artifacts
 

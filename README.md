@@ -84,15 +84,15 @@ bash scripts/suspend-report.sh
 
 The current validated profile is 60 Hz/29 MHz for both the kernel and U-Boot
 DTBs: 13/13 cold boots, 3/3 RTC-wake suspend cycles, SD SDR104 at 3.3 V, and
-the speaker amplifier on GPIO116. Raw logs are archived under
-`docs/validation/`.
+the always-on speaker amplifier path (`use-ext-amplifier` without
+`spk-ctl-gpios`). Raw logs are archived under `docs/validation/`.
 
 ## Hardware quirks
 
 - Panel is NV3051D 640x480. Stock 2603 timing is 29 MHz / 60 Hz; the previous
   active DTB used 58 MHz / 78 Hz.
 - LED is GPIO77 (userspace: 1 = red, 0 = blue). GPIO17 is not an LED.
-- Speaker amp enable is GPIO116, active-high.
+- Speaker amp must stay always-on: do not add `spk-ctl-gpios`; driving GPIO116 high mutes it. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `volume-min-db`.
 - `vcc_ddr` readback is invalid because DCDC3 runs in feedback mode.
 - The vendor RK817 codec has no analog DAPM widgets, so
   `simple-audio-card,routing` must stay removed.

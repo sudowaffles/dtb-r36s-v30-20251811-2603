@@ -36,7 +36,7 @@
 
 ## Non-obvious hardware facts
 - Panel: NV3051D 640×480, 4-lane, reset GPIO112. Current active = **29 MHz / 60 Hz**. The previous active DTB was 58 MHz / 78 Hz (inherited from `rg351mp`). Use 60 Hz as the stable default; 78 Hz only with explicit validation.
-- LED is **GPIO77** (sysfs: 1=red, 0=blue). GPIO17 is **not** an LED; the previous active DTB's `heartbeat` there was wrong. GPIO116 = speaker-amp enable (active-high).
+- LED is **GPIO77** (sysfs: 1=red, 0=blue). GPIO17 is **not** an LED; the previous active DTB's `heartbeat` there was wrong. GPIO116 must stay unclaimed; driving it high mutes the speaker.
 - The previous active DTB's `bat_low_gpio` wrongly pointed at **GPIO77** (same pin as the LED). Stock omits it.
 - `vcc_ddr` readback of 500 mV is a DCDC3 feedback-mode artifact; never "fix" it from sysfs.
 - Do not add `resets` to PVTM; the vendor DTSI never defined them.
@@ -46,7 +46,7 @@
 - `model` becomes `/proc/cpuinfo Hardware`. RE's `r36_config.sh` matches it against `/boot/dtb/r36_devices.ini`. Prefer the stock model `R36S-V30 2025-11-18 2603`; a descriptive model can make RE fall back to `variant=unknown`.
 - `/opt/system/Advanced/dArkOSen_dtb_patcher_v1.2.sh` rewrites `/boot/*linux.dtb` in place. Keep its anchors: `opp-1296000000` in `cpu0-opp-table`, `opp-520000000` in `gpu-opp-table`, `rockchip,max-volt`, `DCDC_REG2` `regulator-max-microvolt`, `compatible = "rk817,battery"` + `design_capacity`, and `button-adc-deadzone`. Test it on a copy first.
 - Keep `chosen.bootargs` empty; each CFW's `boot.ini` supplies the cmdline.
-- Audio: the vendor codec has no analog DAPM widgets. `simple-audio-card,routing` must be absent. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `spk-ctl-gpios` (GPIO116).
+- Audio: the vendor codec has no analog DAPM widgets. `simple-audio-card,routing` must be absent. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `volume-min-db`; do **not** add `spk-ctl-gpios` (GPIO116 high mutes the amp).
 - U-Boot DTB is now 60 Hz (`scripts/uboot-60hz.sh` + `scripts/install-uboot.sh`). Keep it in sync with the kernel panel timing.
 
 ## Repo conventions

@@ -25,7 +25,7 @@ hardware test before release.
 
 - `[verified]` GPIO77 is the bicolor LED (1 = red, 0 = blue).
 - `[verified]` GPIO17 is not an LED; the old heartbeat node was wrong.
-- `[verified]` GPIO116 enables the speaker amplifier (active-high).
+- `[verified]` GPIO116 must stay unclaimed; forcing it high with `spk-ctl-gpios` mutes the speaker.
 - `[verified]` GPIO112 is panel reset.
 - `[verified]` GPIO86 is the headphone-detect input; it did not change during the audit.
 
@@ -34,7 +34,8 @@ hardware test before release.
 - `[verified]` The vendor RK817 codec has no analog DAPM widgets.
 - `[verified]` `simple-audio-card,routing` produces route errors and must be removed.
 - `[verified]` `use-ext-amplifier` exists in both kernels.
-- `[verified]` `spk-ctl-gpios` is looked up dynamically by the codec driver.
+- `[verified]` An audible 440 Hz stereo test passed at volume 200 with the stock-like path.
+- `[verified]` Do not add `spk-ctl-gpios`; the stock-like external amp is always-on with `use-ext-amplifier`, `spk-mute-delay-ms`, and `volume-min-db`.
 
 ## SD and storage
 
