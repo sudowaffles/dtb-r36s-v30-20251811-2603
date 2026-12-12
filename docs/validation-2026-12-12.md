@@ -74,6 +74,18 @@ suspend cycles; the audio fix changes only the codec node.
 - `[verified]` `batt_led.service` restores red above 20% battery (93% during
   the test).
 
+## Input
+
+- `[verified]` `GO-Super Gamepad` (`event2`): A/B/X/Y
+  (BTN_SOUTH/EAST/NORTH/WEST), D-pad four directions, L1/R1/L2/R2
+  (BTN_TL/TR/TL2/TR2), five BTN_TRIGGER_HAPPY buttons
+  (Start/Select/Function/Thumbs), and ABS_X/Y/RX/RY for both sticks.
+- `[verified]` `odroidgo3-keys` (`event3`): KEY_VOLUMEUP and KEY_VOLUMEDOWN.
+- `[verified]` Force-feedback capabilities are present (FF_RUMBLE, FF_PERIODIC,
+  FF_SQUARE, FF_TRIANGLE, FF_SINE, FF_GAIN).
+- `[pending]` Map the five BTN_TRIGGER_HAPPY codes to physical labels and test
+  the rumble motor.
+
 ## Power, CPU, thermal, wireless
 
 - `[verified]` AC online and charging at about 1.065 A, 3.858 V, 93% capacity;
