@@ -24,7 +24,7 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
   phandles, backlight, and regulators are unchanged.
 - `[verified]` Boot after installing the U-Boot DTB succeeded; cold-boot entry
   13 reported `640x480p60`, SD SDR104, and no filtered errors.
-- `[pending]` Visual confirmation that the U-Boot logo runs at 60 Hz without a
+- `[verified]` Visual confirmation: the U-Boot logo runs at 60 Hz without a
   mode switch.
 
 ## GPIO
@@ -110,3 +110,11 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 - Optional: continue cold-boot matrix to 30/30 (13/13 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
+- Audible confirmation of the speaker test.
+
+## Validation artifacts
+
+- `docs/validation/cold-boot-matrix-2026-12-12.log`
+- `docs/validation/suspend-matrix-2026-12-12.log`
+
+The raw logs were archived here and removed from `/boot` after validation.

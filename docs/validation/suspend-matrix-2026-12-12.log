@@ -1,0 +1,41 @@
+=== suspend matrix start 2026-12-12T06:50:58-06:00 ===
+cycles=3 delay_s=5 dtb_md5=1a68a23a98a365b3485613aeb647859f
+=== cycle 1 start 2026-12-12T06:51:01-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sat Dec 12 12:51:06 2026
+=== cycle 1 end 2026-12-12T06:51:06-06:00 rc=0 ===
+[ 1161.189443] PM: suspend entry 2026-12-12 12:51:01.527058826 UTC
+[ 1161.537938] Disabling non-boot CPUs ...
+[ 1161.623284] Enabling non-boot CPUs ...
+[ 1161.701062] Suspended for 3.962 seconds
+[ 1162.101148] PM: resume of devices complete after 409.228 msecs
+[ 1162.142120] PM: suspend exit 2026-12-12 12:51:06.442140309 UTC
+=== cycle 2 start 2026-12-12T06:51:08-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sat Dec 12 12:51:14 2026
+=== cycle 2 end 2026-12-12T06:51:14-06:00 rc=0 ===
+[ 1161.623284] Enabling non-boot CPUs ...
+[ 1161.701062] Suspended for 3.962 seconds
+[ 1162.101148] PM: resume of devices complete after 409.228 msecs
+[ 1162.142120] PM: suspend exit 2026-12-12 12:51:06.442140309 UTC
+[ 1164.692724] PM: suspend entry 2026-12-12 12:51:08.992788434 UTC
+[ 1165.362105] Disabling non-boot CPUs ...
+[ 1165.447166] Enabling non-boot CPUs ...
+[ 1165.525313] Suspended for 4.175 seconds
+[ 1165.924740] PM: resume of devices complete after 408.974 msecs
+[ 1165.978136] PM: suspend exit 2026-12-12 12:51:14.453992409 UTC
+=== cycle 3 start 2026-12-12T06:51:16-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sat Dec 12 12:51:22 2026
+=== cycle 3 end 2026-12-12T06:51:22-06:00 rc=0 ===
+[ 1165.447166] Enabling non-boot CPUs ...
+[ 1165.525313] Suspended for 4.175 seconds
+[ 1165.924740] PM: resume of devices complete after 408.974 msecs
+[ 1165.978136] PM: suspend exit 2026-12-12 12:51:14.453992409 UTC
+[ 1168.613189] PM: suspend entry 2026-12-12 12:51:17.089087412 UTC
+[ 1168.955512] Disabling non-boot CPUs ...
+[ 1169.039052] Enabling non-boot CPUs ...
+[ 1169.116861] Suspended for 4.408 seconds
+[ 1169.516828] PM: resume of devices complete after 409.428 msecs
+[ 1169.544863] PM: suspend exit 2026-12-12 12:51:22.429086919 UTC
+=== suspend matrix done 2026-12-12T06:51:24-06:00 ===
