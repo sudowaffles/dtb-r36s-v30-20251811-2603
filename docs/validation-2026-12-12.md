@@ -155,8 +155,12 @@ suspend cycles; the audio fix changes only the codec node.
   `wifi_disable.sh` -> OTG -> `wifi_enable.sh`.
 - `[verified]` WiFi returned after the switch; `wifi_monitor.service` is
   enabled/active and no blacklist leftovers remain.
-- `[pending]` USB gadget/peripheral enumeration (mass storage/ECM/RNDIS/HID)
-  with the UDC bound; needs a PC and an intentional WiFi drop.
+- `[not validated]` USB gadget mass-storage enumeration: binding
+  `ff300000.usb` left the UDC `not attached`; the PC did not enumerate a drive.
+  The port appears host-only on this V30, or it needs a different data-capable
+  cable/port. Host mode works; gadget mode is not validated.
+- `[note]` The gadget wrapper's fallback restored WiFi;
+  `wifi_monitor.service` is enabled/active and no blacklist leftovers remain.
 - `[note]` The DTB stays at `70cb8885`; no `vcc_host`/rumble change is needed.
 - `[note]` Applying the official `OTG_fix.sh` (`vcc_host` on GPIO0_B7,
   `rumble-gpio` on GPIO0_A0, PWM0 disabled) caused a **boot failure** on this
@@ -180,7 +184,6 @@ suspend cycles; the audio fix changes only the codec node.
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
 - SD card matrix with multiple cards.
-- USB gadget/peripheral enumeration (needs PC/WiFi drop).
 - GPU load and long soak.
 - `[deferred]` Battery gauge calibration and low-battery behavior (dArkOSen-specific).
 
@@ -191,5 +194,6 @@ suspend cycles; the audio fix changes only the codec node.
 - `docs/validation/cold-boot-matrix-final-2026-12-12.log` (final 10/10)
 - `docs/validation/suspend-matrix-final-2026-12-12.log` (final 3/3)
 - `docs/validation/otg-host-test-2026-12-12.log` (USB host / flash drive)
+- `docs/validation/otg-gadget-test-2026-12-12.log` (USB gadget attempt)
 
 The raw logs were archived here and removed from `/boot` after validation.
