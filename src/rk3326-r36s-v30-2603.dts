@@ -22,15 +22,13 @@
 
 	gpio_keys: odroidgo3-keys {
 			compatible = "gpio-keys";
-			#address-cells = <1>;
-			#size-cells = <0>;
 			autorepeat;
-			button@0 {
+			button-vol-up {
 				label = "GPIO BTN-VOLUP";
 				linux,code = <KEY_VOLUMEUP>;
 				gpios = <&gpio2 RK_PA0 GPIO_ACTIVE_LOW>;
 			};
-			button@1 {
+			button-vol-down {
 				label = "GPIO BTN-VOLDN";
 				linux,code = <KEY_VOLUMEDOWN>;
 				gpios = <&gpio2 RK_PA1 GPIO_ACTIVE_LOW>;
@@ -277,7 +275,7 @@
 
 	backlight: backlight {
 		compatible = "pwm-backlight";
-		pwms = <&pwm1 0 40000 0>;
+		pwms = <&pwm1 0 62745 0>; /* 15.94 kHz, matches stock 2603 */
 		brightness-levels = <
 			  0   1   2   3   4   5   6   7
 			  8   9  10  11  12  13  14  15
@@ -300,7 +298,7 @@
 			144 145 146 147 148 149 150 151
 			152 153 154 155 156 157 158 159
 			160 >;
-		default-brightness-level = <80>; /* default 50% */
+		default-brightness-level = <51>; /* stock 2603 default */
 	};
 
 	rk817-sound {
