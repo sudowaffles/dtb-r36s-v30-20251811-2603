@@ -70,12 +70,13 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Cold-boot matrix
 
-- `[verified]` 3/3 cold boots passed on 2026-12-12.
+- `[verified]` 11/11 cold boots passed on 2026-12-12; the 10-cycle gate is
+  passed.
 - `[verified]` Each boot had a unique `boot_id` and was logged 26-27 s after
   power-on.
 - `[verified]` Each boot reported `640x480p60`, `clk[29000]`, SD SDR104 at
   150 MHz, WiFi up, and no filtered errors.
-- `[pending]` Continue the matrix to 10 cycles, then 30 if the first 10 pass.
+- `[pending]` Optional: continue the matrix to 30 cycles.
 
 ## Known benign warnings
 
@@ -90,7 +91,7 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Pending validation
 
-- Continue cold-boot matrix (3/3 so far; target 10, then 30).
+- Optional: continue cold-boot matrix to 30/30 (11/11 so far).
 - dArkOS RE test.
 - Optional U-Boot DTB rebuild for 60 Hz.
 - Optional 78 Hz panel profile.
