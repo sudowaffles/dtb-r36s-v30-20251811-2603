@@ -799,7 +799,7 @@
 			pinctrl-0 = <&i2s1_2ch_mclk>;
 			use-ext-amplifier;
 			spk-mute-delay-ms = <50>;
-			spk-ctl-gpios = <&gpio3 RK_PC4 GPIO_ACTIVE_HIGH>; /* GPIO116: speaker amp enable */
+			volume-min-db = <32>;
 			hp-volume = <20>;
 			spk-volume = <3>;
 			status = "okay";
