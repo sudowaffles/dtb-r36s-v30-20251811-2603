@@ -3,13 +3,14 @@
 ## What this workspace is
 - Current state: git repo with `src/` (board DTS + pinned vendor DTSI), `build/` (generated DTBs), `scripts/`, `docs/`, and `archive/` (reference).
 - Board DTS: `src/rk3326-r36s-v30-2603.dts`. Vendor source is pinned in `vendor.lock`.
+- Validated: kernel and U-Boot DTBs at 60 Hz/29 MHz; 13/13 cold boots and 3/3 RTC-wake suspend cycles (2026-12-12).
 - Goal: author/rebase a clean **vendor Linux 4.4** DTB for this board that works on both **dArkOSen** and **dArkOS RE**. The archived DTBs are fact sources and regression references, not a base to patch.
 - Read first: `archive/docs/r36s-v30-hardware-reference.md` (rails/GPIO/panel) and `archive/docs/rk3326-r36s-v30-audit.md` (deep audit). The legacy docs are Indonesian; new docs must be English.
 
 ## This host IS the target device
 - `uname -m` = `aarch64`, kernel `4.4.189`, `/proc/device-tree/model` = `Game Console R36S V30 (2025-11-18, PCB lot 2603)`.
 - Runtime truth is available and preferred over prose: `/proc/device-tree`, `/sys/kernel/debug/{gpio,pinctrl,dri,regulator}`, `dmesg`, and passwordless `sudo -n`.
-- Active DTB: `/boot/rk3326-r36s-linux.dtb` (md5 `e7b42a79…`). U-Boot DTB: `/boot/rg351mp-uboot.dtb` (md5 `ea8d84c1…`).
+- Active DTBs: kernel `/boot/rk3326-r36s-linux.dtb` (md5 `1a68a23a…`, 60 Hz) and U-Boot `/boot/rg351mp-uboot.dtb` (md5 `37f12e8a…`, 60 Hz). Backups: `…dtb.bak.20261212-050949` and `…uboot.dtb.bak.20261212-070524`.
 - Stock baseline for this lot: `/boot/dtb/r36s/R36S-V30 2025-18-11 2603/rk3326-r36s-linux.dtb` (md5 `a5e03533…`). The folder name uses `18-11`; the model says `2025-11-18`.
 
 ## DTB build (no cross-compiler on device)
@@ -23,18 +24,20 @@
   ```
 - Vendor DTSI is pinned in `vendor.lock`; `make vendor` refetches it. Exact source: `djparentx/rg351-kernel-dArkOSen`, branch `rg351`. RE: `southoz/dArkOSRE-R36`. Images: `djparentx/dArkOSen-R36S`.
 - `make patcher-dryrun` runs the official patcher on a temp copy. `CONFIRM=yes make install` backs up `/boot` first; without `CONFIRM` it is a dry run.
+- U-Boot DTB is separate: `scripts/uboot-60hz.sh` then `CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb`. It changes only panel timing.
+- Validation helpers: `make validate`, `scripts/cold-boot-report.sh`, `scripts/suspend-report.sh`; raw logs live in `docs/validation/`.
 - Use `/tmp/opencode` for scratch and decompiled files; it is the approved temp dir.
 
 ## Reference DTB map (avoid mixing them up)
-- `archive/dtb/V30 …/dev (darkosen)/` = copy of the **currently active** DTB (has the known regressions).
-- `archive/dtb/V30 …/manufacture (arkos 2.0)/` = ArkOS 2.0 package. Its `boot.ini` loads `rk3326-rg351mp-linux.dtb`, not a V30-specific DTB. `rg351mp-kernel.dtb` is byte-identical to the U-Boot DTB.
+- `archive/dtb/V30 …/dev (darkosen)/` = previous active DTB (78 Hz, known regressions); reference only.
+- `archive/dtb/V30 …/manufacture (arkos 2.0)/` = ArkOS 2.0 package. Its `boot.ini` loads `rk3326-rg351mp-linux.dtb`, not a V30-specific DTB. `rg351mp-kernel.dtb` is byte-identical to the archived 78 Hz U-Boot DTB.
 - `archive/dtb/others/another/` = other boards/lots. Do not treat any of them as this board's base.
 - The true stock V30 (60 Hz, `use-ext-amplifier`, `uboot_mode`, bicolor LED) is the `/boot/dtb/r36s/...` file above, not `dev-archived`.
 
 ## Non-obvious hardware facts
-- Panel: NV3051D 640×480, 4-lane, reset GPIO112. Stock 2603 = **29 MHz / 60 Hz**; active = **58 MHz / 78 Hz** (inherited from `rg351mp`). Use 60 Hz as the stable default; 78 Hz only with explicit validation.
-- LED is **GPIO77** (sysfs: 1=red, 0=blue). GPIO17 is **not** an LED; the active DTB's `heartbeat` there is wrong. GPIO116 = speaker-amp enable (active-high).
-- The active DTB's `bat_low_gpio` wrongly points at **GPIO77** (same pin as the LED). Stock omits it.
+- Panel: NV3051D 640×480, 4-lane, reset GPIO112. Current active = **29 MHz / 60 Hz**. The previous active DTB was 58 MHz / 78 Hz (inherited from `rg351mp`). Use 60 Hz as the stable default; 78 Hz only with explicit validation.
+- LED is **GPIO77** (sysfs: 1=red, 0=blue). GPIO17 is **not** an LED; the previous active DTB's `heartbeat` there was wrong. GPIO116 = speaker-amp enable (active-high).
+- The previous active DTB's `bat_low_gpio` wrongly pointed at **GPIO77** (same pin as the LED). Stock omits it.
 - `vcc_ddr` readback of 500 mV is a DCDC3 feedback-mode artifact; never "fix" it from sysfs.
 - Do not add `resets` to PVTM; the vendor DTSI never defined them.
 - Both kernels are vendor 4.4, not mainline. Match `simple-panel-dsi`, `rockchip,rk817-codec`, `odroidgo3-joypad`, `rk817,battery`. `arkos4clone-led` and `rk817_fg` are **not present** in either `Image`.
@@ -44,7 +47,7 @@
 - `/opt/system/Advanced/dArkOSen_dtb_patcher_v1.2.sh` rewrites `/boot/*linux.dtb` in place. Keep its anchors: `opp-1296000000` in `cpu0-opp-table`, `opp-520000000` in `gpu-opp-table`, `rockchip,max-volt`, `DCDC_REG2` `regulator-max-microvolt`, `compatible = "rk817,battery"` + `design_capacity`, and `button-adc-deadzone`. Test it on a copy first.
 - Keep `chosen.bootargs` empty; each CFW's `boot.ini` supplies the cmdline.
 - Audio: the vendor codec has no analog DAPM widgets. `simple-audio-card,routing` must be absent. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `spk-ctl-gpios` (GPIO116).
-- U-Boot DTB is currently 78 Hz. If the kernel DTB is 60 Hz, expect a mode switch unless the U-Boot DTB is rebuilt too.
+- U-Boot DTB is now 60 Hz (`scripts/uboot-60hz.sh` + `scripts/install-uboot.sh`). Keep it in sync with the kernel panel timing.
 
 ## Repo conventions
 - New files go under `src/`, `build/`, `scripts/`, `docs/`, or `archive/`; keep the root limited to `AGENTS.md`, `Makefile`, `README.md`, `.gitignore`, and `vendor.lock`.

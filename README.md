@@ -74,6 +74,19 @@ CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb
 shipped U-Boot DTB. `install-uboot.sh` always writes a timestamped `.bak` next
 to `/boot/rg351mp-uboot.dtb`.
 
+## Validation
+
+```bash
+make validate
+bash scripts/cold-boot-report.sh
+bash scripts/suspend-report.sh
+```
+
+The current validated profile is 60 Hz/29 MHz for both the kernel and U-Boot
+DTBs: 13/13 cold boots, 3/3 RTC-wake suspend cycles, SD SDR104 at 3.3 V, and
+the speaker amplifier on GPIO116. Raw logs are archived under
+`docs/validation/`.
+
 ## Hardware quirks
 
 - Panel is NV3051D 640x480. Stock 2603 timing is 29 MHz / 60 Hz; the previous
