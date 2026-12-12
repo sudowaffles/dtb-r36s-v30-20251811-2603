@@ -135,6 +135,25 @@ suspend cycles; the audio fix changes only the codec node.
   150 MHz, WiFi up, and no filtered errors.
 - `[pending]` Optional: continue the final matrix to 30 cycles.
 
+## Stress/thermal
+
+- `[verified]` 2-minute 4-core OpenSSL SHA256 load.
+- `[verified]` CPU stayed at 1248-1296 MHz; SoC 76-82 C, GPU 72-78 C.
+- `[verified]` DMC scaled 528 <-> 786 (178 transitions each); GPU stayed at
+  400 MHz because the load was CPU-only.
+- `[verified]` No thermal shutdown or new kernel errors. After stopping the
+  load, cooling returned to state 0 and CPU to 1296 MHz.
+
+## USB gadget
+
+- `[verified]` `libcomposite` and `usb_f_mass_storage` modules are available;
+  `modprobe libcomposite` creates `/sys/kernel/config/usb_gadget`.
+- `[verified]` ConfigFS gadget creation with a `mass_storage.0` function works;
+  UDC `ff300000.usb` was left unbound.
+- `[pending]` Actual USB enumeration. Binding the UDC will disconnect WiFi
+  because `wlan0` is on the same `dwc2` bus; this needs a serial console or a
+  deliberate WiFi drop.
+
 ## Known benign warnings
 
 - PVTM `failed to get rst` and GPU/DMC `Failed to get leakage` are normal on
@@ -151,6 +170,9 @@ suspend cycles; the audio fix changes only the codec node.
 - Optional: continue final cold-boot matrix to 30/30 (10/10 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
+- SD card matrix with multiple cards.
+- USB gadget enumeration (OTG bind; WiFi drop).
+- GPU load and long soak.
 - `[deferred]` Battery gauge calibration and low-battery behavior (dArkOSen-specific).
 
 ## Validation artifacts
