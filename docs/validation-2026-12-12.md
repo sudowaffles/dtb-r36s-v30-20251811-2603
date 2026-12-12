@@ -52,10 +52,28 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 - `[verified]` RTL8188ETV USB WiFi is connected to the AP.
 - `[verified]` GPU probed as `mali0`, current frequency 400 MHz.
 
+## Suspend/resume
+
+- `[verified]` Suspend reaches `Suspended for 4.315 seconds`.
+- `[verified]` `suspend of devices complete` in 205 ms; `resume of devices
+  complete` in 412 ms.
+- `[verified]` DSI re-links at `192 x 4 Mbps` after resume.
+- `[verified]` SD re-initializes from 400 kHz to 150 MHz SDR104.
+- `[verified]` Display remains `640x480p60` after resume.
+- `[verified]` WiFi reconnects after the USB controller re-enumerates.
+- `[inference]` Wake source was the power key, pressed by the operator. This
+  kernel lacks `/sys/power/suspend_stats`, so the wake source was not read from
+  sysfs.
+- `[note]` The suspend test produced two `PM: suspend entry` lines; the first
+  request was superseded by the systemd unit request, and the second completed
+  the real suspend/resume cycle.
+
 ## Known benign warnings
 
 - PVTM `failed to get rst` and GPU/DMC `Failed to get leakage` are normal on
   this SoC.
+- `odroidgo3-joypad` floods dmesg with `joypad->level` debug prints; this is a
+  driver debug issue, not a DTB issue.
 - DMC probes before DFI; `devfreq-event : dfi` is missing.
 - `rk-vcodec` lacks `clk_cabac` but initializes.
 - `cpu cpu0: failed to find power_model node` also appears on the stock tree.
@@ -64,7 +82,6 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 ## Pending validation
 
 - Cold-boot matrix (target 30/30).
-- Suspend/resume cycle.
 - dArkOS RE test.
 - Optional U-Boot DTB rebuild for 60 Hz.
 - Optional 78 Hz panel profile.
