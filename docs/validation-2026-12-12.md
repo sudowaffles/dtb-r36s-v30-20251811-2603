@@ -88,11 +88,15 @@ suspend cycles; the audio fix changes only the codec node.
 
 ## Power, CPU, thermal, wireless
 
-- `[verified]` AC online and charging at about 1.065 A, 3.858 V, 93% capacity;
-  DC detect (GPIO11) is high.
+- `[verified]` Charger detect: unplug -> `ac=0`, `Discharging`, current about
+  -0.59 A, DC detect low; plug -> `ac=1`, `Charging`, current about +1.05 A,
+  DC detect high.
+- `[note]` Capacity jumps 94% -> 47% on unplug and 47% -> 97% on plug; the
+  gauge is OCV/voltage-based and not calibrated. `batteryplus.service` is
+  running; full calibration is pending.
 - `[verified]` CPU policy max is 1296 MHz.
 - `[verified]` Thermal zones report about 65 C.
-- `[verified]` Battery reports 3380 mAh, discharging, health good.
+- `[verified]` Battery reports 3380 mAh design capacity and health good.
 - `[verified]` RTL8188ETV USB WiFi is connected to the AP.
 - `[verified]` GPU probed as `mali0`, current frequency 400 MHz.
 
@@ -146,6 +150,7 @@ suspend cycles; the audio fix changes only the codec node.
 - Optional: continue final cold-boot matrix to 30/30 (10/10 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
+- Battery gauge calibration and low-battery cutoff/warning.
 
 ## Validation artifacts
 
