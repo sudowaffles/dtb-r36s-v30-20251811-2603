@@ -11,18 +11,20 @@ log, expected = sys.argv[1], sys.argv[2]
 text = open(log, encoding='utf-8', errors='replace').read()
 blocks = [b for b in text.split('=== boot ') if b.strip()]
 
-def field(block, name):
-    m = re.search(r'^' + re.escape(name) + r'=(.*)$', block, re.M)
+def field(block, name, anchored=False):
+    pat = (r'^' if anchored else r'') + re.escape(name) + r'=(.*)$'
+    m = re.search(pat, block, re.M)
     return m.group(1).strip() if m else ''
 
 rows = []
 for i, b in enumerate(blocks, 1):
     ts = b.split('\n', 1)[0].strip().replace(' ===', '')
     mode = field(b, 'mode')
-    md5 = field(b, 'dtb_md5')
+    md5m = re.search(r'dtb_md5=(\S+)', b)
+    md5 = md5m.group(1) if md5m else ''
     model = field(b, 'model')
-    mmc0 = field(b, 'mmc0')
-    errors = field(b, 'errors')
+    mmc0 = field(b, 'mmc0', anchored=True)
+    errors = field(b, 'errors', anchored=True)
     checks = [
         mode == '640x480p60',
         md5 == expected,
