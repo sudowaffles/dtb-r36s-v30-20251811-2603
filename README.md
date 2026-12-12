@@ -60,6 +60,20 @@ The installer always writes a timestamped `.bak` next to the target. Keep the
 FAT `/boot` partition readable from a PC so a known-good DTB can be restored if
 a test image fails to boot.
 
+## U-Boot DTB (60 Hz)
+
+The kernel DTB and the U-Boot DTB are separate files. To remove the 78 Hz to
+60 Hz mode switch at boot:
+
+```bash
+scripts/uboot-60hz.sh
+CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb
+```
+
+`uboot-60hz.sh` changes only the panel timing properties in a copy of the
+shipped U-Boot DTB. `install-uboot.sh` always writes a timestamped `.bak` next
+to `/boot/rg351mp-uboot.dtb`.
+
 ## Hardware quirks
 
 - Panel is NV3051D 640x480. Stock 2603 timing is 29 MHz / 60 Hz; the previous
