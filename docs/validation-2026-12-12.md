@@ -66,8 +66,18 @@ suspend cycles; the audio fix changes only the codec node.
 - `[verified]` `hp-ctl` is still absent; headphone detect remains non-functional
   as before.
 
+## LED
+
+- `[verified]` GPIO77 is the bicolor LED: high = red, low = green.
+- `[verified]` Observed red -> green -> red -> green -> red with
+  `batt_led.service` stopped.
+- `[verified]` `batt_led.service` restores red above 20% battery (93% during
+  the test).
+
 ## Power, CPU, thermal, wireless
 
+- `[verified]` AC online and charging at about 1.065 A, 3.858 V, 93% capacity;
+  DC detect (GPIO11) is high.
 - `[verified]` CPU policy max is 1296 MHz.
 - `[verified]` Thermal zones report about 65 C.
 - `[verified]` Battery reports 3380 mAh, discharging, health good.
