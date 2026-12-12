@@ -14,6 +14,19 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 - `[verified]` No DSI underflow in the current boot.
 - `[verified]` DSI deferred probe (`-517`) recovered and bound.
 
+## U-Boot DTB
+
+- `[verified]` `/boot/rg351mp-uboot.dtb` md5
+  `37f12e8af0c3648ea6133d1601d53875`.
+- `[verified]` U-Boot panel timing is now 29 MHz, 46/2/44, 165/2/14,
+  `pixelclk-active=1`, matching the kernel DTB.
+- `[verified]` Only the seven timing properties changed; init sequence,
+  phandles, backlight, and regulators are unchanged.
+- `[verified]` Boot after installing the U-Boot DTB succeeded; cold-boot entry
+  13 reported `640x480p60`, SD SDR104, and no filtered errors.
+- `[pending]` Visual confirmation that the U-Boot logo runs at 60 Hz without a
+  mode switch.
+
 ## GPIO
 
 - `[verified]` GPIO77 is owned by sysfs (userspace bicolor LED).
@@ -73,7 +86,7 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Cold-boot matrix
 
-- `[verified]` 12/12 cold boots passed on 2026-12-12; the 10-cycle gate is
+- `[verified]` 13/13 cold boots passed on 2026-12-12; the 10-cycle gate is
   passed.
 - `[verified]` Each boot had a unique `boot_id` and was logged 26-27 s after
   power-on.
@@ -94,7 +107,6 @@ Build source: `src/rk3326-r36s-v30-2603.dts`
 
 ## Pending validation
 
-- Optional: continue cold-boot matrix to 30/30 (12/12 so far).
+- Optional: continue cold-boot matrix to 30/30 (13/13 so far).
 - dArkOS RE test.
-- Optional U-Boot DTB rebuild for 60 Hz.
 - Optional 78 Hz panel profile.
