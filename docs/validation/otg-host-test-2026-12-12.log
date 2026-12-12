@@ -1,0 +1,37 @@
+=== OTG host test start 2026-12-12T09:41:52-06:00 ===
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f
+--- disable wifi / switch to OTG ---
+Removed '/etc/systemd/system/multi-user.target.wants/wifi_monitor.service'.
+--- block devices ---
+NAME         SIZE TYPE FSTYPE MOUNTPOINT
+sda          1.9G disk        
+└─sda1       1.9G part        
+mmcblk0     59.5G disk        
+├─mmcblk0p1  100M part vfat   /boot
+├─mmcblk0p2   10G part btrfs  /
+└─mmcblk0p3 49.4G part exfat  /roms
+zram0        512M disk swap   [SWAP]
+--- usb ---
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 003: ID 125f:c83a A-DATA Technology Co., Ltd. A-DATA USB Flash Drive
+MOUNT_OK
+d /tmp/otg-host-mnt
+d /tmp/otg-host-mnt/LOST.DIR
+d /tmp/otg-host-mnt/Android
+d /tmp/otg-host-mnt/Android/data
+f /tmp/otg-host-mnt/Ico (USA).chd
+f /tmp/otg-host-mnt/Chrono Trigger (USA).sfc
+f /tmp/otg-host-mnt/Chrono Trigger (USA).ips
+f /tmp/otg-host-mnt/Chrono Trigger (USA) (patched-id).smc
+d /tmp/otg-host-mnt/.Trash-1000
+d /tmp/otg-host-mnt/.Trash-1000/info
+d /tmp/otg-host-mnt/.Trash-1000/files
+--- restore wifi ---
+--- post wifi ---
+wlan0            UP             0c:c6:55:44:57:43 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Connected to 28:41:c6:96:77:60 (on wlan0)
+	SSID: @ikatan.kasih
+	freq: 2447.0
+	signal: -63 dBm
+	tx bitrate: 72.2 MBit/s
+=== OTG host test done 2026-12-12T09:42:52-06:00 ===

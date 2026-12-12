@@ -150,17 +150,18 @@ suspend cycles; the audio fix changes only the codec node.
   `modprobe libcomposite` creates `/sys/kernel/config/usb_gadget`.
 - `[verified]` ConfigFS gadget creation with a `mass_storage.0` function works;
   UDC `ff300000.usb` was left unbound.
-- `[pending]` Actual USB enumeration. Binding the UDC will disconnect WiFi
-  because `wlan0` is on the same `dwc2` bus; this needs a serial console or a
-  deliberate WiFi drop.
+- `[verified]` USB host: the A-DATA flash drive enumerated as `sda`/`sda1`,
+  mounted read-only, and its files were listed using
+  `wifi_disable.sh` -> OTG -> `wifi_enable.sh`.
+- `[verified]` WiFi returned after the switch; `wifi_monitor.service` is
+  enabled/active and no blacklist leftovers remain.
+- `[pending]` USB gadget/peripheral enumeration (mass storage/ECM/RNDIS/HID)
+  with the UDC bound; needs a PC and an intentional WiFi drop.
+- `[note]` The DTB stays at `70cb8885`; no `vcc_host`/rumble change is needed.
 - `[note]` Applying the official `OTG_fix.sh` (`vcc_host` on GPIO0_B7,
   `rumble-gpio` on GPIO0_A0, PWM0 disabled) caused a **boot failure** on this
   V30. The validated `70cb8885` DTB was restored. Do not apply that fix
   blindly on this board.
-- `[verified]` An external flash drive briefly enumerated as `sda`/`sda1` on
-  the shared OTG/WiFi port before WiFi re-enumerated.
-- `[pending]` Test the dArkOSen `wifi_disable.sh`/`toggle_wifi.sh` port switch
-  without DTB changes; it requires a temporary WiFi drop.
 
 ## Known benign warnings
 
@@ -179,7 +180,7 @@ suspend cycles; the audio fix changes only the codec node.
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
 - SD card matrix with multiple cards.
-- USB gadget enumeration (OTG bind; WiFi drop).
+- USB gadget/peripheral enumeration (needs PC/WiFi drop).
 - GPU load and long soak.
 - `[deferred]` Battery gauge calibration and low-battery behavior (dArkOSen-specific).
 
@@ -189,5 +190,6 @@ suspend cycles; the audio fix changes only the codec node.
 - `docs/validation/suspend-matrix-2026-12-12.log` (pre-audio 3/3)
 - `docs/validation/cold-boot-matrix-final-2026-12-12.log` (final 10/10)
 - `docs/validation/suspend-matrix-final-2026-12-12.log` (final 3/3)
+- `docs/validation/otg-host-test-2026-12-12.log` (USB host / flash drive)
 
 The raw logs were archived here and removed from `/boot` after validation.
