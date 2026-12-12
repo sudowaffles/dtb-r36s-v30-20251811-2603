@@ -5,9 +5,9 @@ Kernel: 4.4.189 vendor
 DTB: `/boot/rk3326-r36s-linux.dtb`, md5 `70cb88853ab51e64d95e7fa64aee066f`
 Build source: `src/rk3326-r36s-v30-2603.dts`
 
-Revision note: the cold-boot and suspend matrices were run on the pre-audio DTB
-`1a68a23a`. The audio fix changes only the codec node; the final DTB `70cb8885`
-booted successfully and passed the audible speaker test.
+Revision note: the pre-audio DTB `1a68a23a` passed 13/13 cold boots and 3/3
+suspend cycles. The final audio DTB `70cb8885` passed 10/10 cold boots and 3/3
+suspend cycles; the audio fix changes only the codec node.
 
 ## Boot and display
 
@@ -28,6 +28,8 @@ booted successfully and passed the audible speaker test.
   phandles, backlight, and regulators are unchanged.
 - `[verified]` Boot after installing the U-Boot DTB succeeded; cold-boot entry
   13 reported `640x480p60`, SD SDR104, and no filtered errors.
+- `[verified]` Final DTB `70cb8885` + U-Boot `37f12e8a`: 10/10 cold boots; the
+  60 Hz logo was visually confirmed.
 - `[verified]` Visual confirmation: the U-Boot logo runs at 60 Hz without a
   mode switch.
 
@@ -87,19 +89,24 @@ booted successfully and passed the audible speaker test.
 - `[note]` The suspend test produced two `PM: suspend entry` lines; the first
   request was superseded by the systemd unit request, and the second completed
   the real suspend/resume cycle.
-- `[verified]` 3-cycle RTC-wake matrix passed on 2026-12-12: suspended for
-  3.962 s, 4.175 s, and 4.408 s; resume took about 409 ms each cycle.
-  `rtcwake` used `/dev/rtc0` (`rk808-rtc`), so no power-key press was needed.
+- `[verified]` Pre-audio DTB `1a68a23a`: 3-cycle RTC-wake matrix passed;
+  suspended for 3.962 s, 4.175 s, and 4.408 s; resume took about 409 ms each
+  cycle. `rtcwake` used `/dev/rtc0` (`rk808-rtc`), so no power-key press was
+  needed.
+- `[verified]` Final DTB `70cb8885`: 3-cycle RTC-wake matrix passed; suspended
+  for 4.778 s, 4.189 s, and 4.607 s; resume took about 409 ms each cycle.
 
 ## Cold-boot matrix
 
-- `[verified]` 13/13 cold boots passed on 2026-12-12; the 10-cycle gate is
-  passed.
+- `[verified]` Final DTB `70cb8885` + U-Boot `37f12e8a`: 10/10 cold boots
+  passed; this is the final validation matrix.
+- `[verified]` Pre-audio DTB `1a68a23a`: 13/13 cold boots passed in the earlier
+  run.
 - `[verified]` Each boot had a unique `boot_id` and was logged 26-27 s after
   power-on.
 - `[verified]` Each boot reported `640x480p60`, `clk[29000]`, SD SDR104 at
   150 MHz, WiFi up, and no filtered errors.
-- `[pending]` Optional: continue the matrix to 30 cycles.
+- `[pending]` Optional: continue the final matrix to 30 cycles.
 
 ## Known benign warnings
 
@@ -114,13 +121,15 @@ booted successfully and passed the audible speaker test.
 
 ## Pending validation
 
-- Optional: continue cold-boot matrix to 30/30 (13/13 so far).
+- Optional: continue final cold-boot matrix to 30/30 (10/10 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
 
 ## Validation artifacts
 
-- `docs/validation/cold-boot-matrix-2026-12-12.log`
-- `docs/validation/suspend-matrix-2026-12-12.log`
+- `docs/validation/cold-boot-matrix-2026-12-12.log` (pre-audio 13/13)
+- `docs/validation/suspend-matrix-2026-12-12.log` (pre-audio 3/3)
+- `docs/validation/cold-boot-matrix-final-2026-12-12.log` (final 10/10)
+- `docs/validation/suspend-matrix-final-2026-12-12.log` (final 3/3)
 
 The raw logs were archived here and removed from `/boot` after validation.
