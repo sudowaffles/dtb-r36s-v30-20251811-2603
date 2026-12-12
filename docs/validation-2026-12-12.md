@@ -92,9 +92,12 @@ suspend cycles; the audio fix changes only the codec node.
 - `[verified]` Charger detect: unplug -> `ac=0`, `Discharging`, current about
   -0.59 A, DC detect low; plug -> `ac=1`, `Charging`, current about +1.05 A,
   DC detect high.
-- `[note]` Capacity jumps 94% -> 47% on unplug and 47% -> 97% on plug; the
-  gauge is OCV/voltage-based and not calibrated. `batteryplus.service` is
-  running; full calibration is pending.
+- `[note]` Capacity jumps 94% -> 47% on unplug and 47% -> 97% on plug. Root
+  cause is the vendor `rk817_battery.c` RG351P voltage hack, not the DTB; see
+  `docs/battery-gauge.md`.
+- `[out of scope]` This DTB project does not modify `batteryplus`, the LED
+  scripts, or the kernel. Native sysfs capacity still jumps; calibration and
+  any driver patch are dArkOSen-specific work outside this repository.
 - `[verified]` CPU policy max is 1296 MHz.
 - `[verified]` Thermal zones report about 65 C.
 - `[verified]` Battery reports 3380 mAh design capacity and health good.

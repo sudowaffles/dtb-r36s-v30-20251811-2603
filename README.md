@@ -82,6 +82,10 @@ bash scripts/cold-boot-report.sh
 bash scripts/suspend-report.sh
 ```
 
+Scripts under `scripts/` that install services, switch WiFi/OTG, or suspend
+the device are validation-only. They are not part of the DTB release and may
+modify the running OS when invoked. See `scripts/README.md`.
+
 The current validated profile is 60 Hz/29 MHz for both the kernel and U-Boot
 DTBs: 10/10 final cold boots (13/13 pre-audio), 3/3 final RTC-wake suspend
 cycles, SD SDR104 at 3.3 V, and the always-on speaker amplifier path
@@ -99,6 +103,11 @@ cycles, SD SDR104 at 3.3 V, and the always-on speaker amplifier path
   `simple-audio-card,routing` must stay removed.
 - The official patcher expects `opp-1296000000`, `opp-520000000`, `DCDC_REG2`,
   `rk817,battery`, and `button-adc-deadzone`; keep those anchors.
+- Battery gauge is a known kernel/dArkOSen limitation: the vendor
+  `rk817_battery.c` uses a 3300-3900 mV linear hack and ignores the fuel gauge.
+  The DTB cannot fix it; this project does not modify `batteryplus`, the LED
+  scripts, or the kernel. Native sysfs capacity still jumps. Calibration is
+  dArkOSen-specific and out of scope.
 - Do not apply `OTG_fix.sh` on this V30: its `vcc_host`/GPIO15 and
   `rumble-gpio`/GPIO0 changes caused a boot failure. Use the dArkOSen
   `wifi_disable.sh` / `toggle_wifi.sh` USB port switch instead.

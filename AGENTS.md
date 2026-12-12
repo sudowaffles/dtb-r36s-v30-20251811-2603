@@ -60,6 +60,10 @@
 - Do not hand-edit a decompiled DTB and recompile as the primary workflow; phandles and raw arrays break. Author source, compile, then show `diff -u`.
 - Don't change `vcc_ddr`, `vdd_arm` voltage, DDR timing, or PMIC rails without measurement or a stock reference.
 - Re-verify GPIO ownership and regulator state from `debugfs` before acting; audit-doc claims are only as good as the runtime check.
+- Battery gauge root cause is the vendor `rk817_battery.c` RG351P voltage hack
+  (3300-3900 mV, `charge_counter=0`), not the DTB. This project does not modify
+  `batteryplus`, LED scripts, or the kernel; calibration is dArkOSen-specific
+  and out of scope.
 - Do **not** apply `/opt/system/Advanced/OTG_fix.sh` on this V30: its
   `vcc_host`/GPIO15 and `rumble-gpio`/GPIO0 changes caused a boot failure. The
   validated DTB is `70cb8885`; use the dArkOSen `wifi_disable.sh` /
