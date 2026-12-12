@@ -83,8 +83,9 @@ suspend cycles; the audio fix changes only the codec node.
 - `[verified]` `odroidgo3-keys` (`event3`): KEY_VOLUMEUP and KEY_VOLUMEDOWN.
 - `[verified]` Force-feedback capabilities are present (FF_RUMBLE, FF_PERIODIC,
   FF_SQUARE, FF_TRIANGLE, FF_SINE, FF_GAIN).
-- `[pending]` Map the five BTN_TRIGGER_HAPPY codes to physical labels and test
-  the rumble motor.
+- `[n/a]` Rumble motor is not populated on this unit; the FF capabilities stay
+  in the DTB for other users.
+- `[pending]` Map the five BTN_TRIGGER_HAPPY codes to physical labels.
 
 ## Power, CPU, thermal, wireless
 
@@ -150,7 +151,7 @@ suspend cycles; the audio fix changes only the codec node.
 - Optional: continue final cold-boot matrix to 30/30 (10/10 so far).
 - dArkOS RE test.
 - Optional 78 Hz panel profile.
-- Battery gauge calibration and low-battery cutoff/warning.
+- `[deferred]` Battery gauge calibration and low-battery behavior (dArkOSen-specific).
 
 ## Validation artifacts
 
