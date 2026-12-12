@@ -17,11 +17,11 @@ if [ "${CONFIRM:-no}" != "yes" ]; then
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
-	exec sudo -n env CONFIRM=yes -- "$0" "$@"
+	exec sudo -n CONFIRM=yes "$0" "$@"
 fi
 
-cp -p "${target}" "${target}.bak.${stamp}"
-cp -p "${dtb}" "${target}"
+cp "${target}" "${target}.bak.${stamp}"
+cp "${dtb}" "${target}"
 sync
 
 echo "installed ${target}"
