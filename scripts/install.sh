@@ -16,6 +16,10 @@ if [ "${CONFIRM:-no}" != "yes" ]; then
 	exit 0
 fi
 
+if [ "$(id -u)" -ne 0 ]; then
+	exec sudo -n env CONFIRM=yes -- "$0" "$@"
+fi
+
 cp -p "${target}" "${target}.bak.${stamp}"
 cp -p "${dtb}" "${target}"
 sync
