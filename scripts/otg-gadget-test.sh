@@ -19,15 +19,21 @@ cp -f /etc/wifi_disabled_modules.list /tmp/otg-gadget-modules.bak 2>/dev/null ||
 modprobe libcomposite >> "${log}" 2>&1 || true
 modprobe usb_f_mass_storage >> "${log}" 2>&1 || true
 
-echo "--- create FAT image ---" >> "${log}"
+echo "--- create partitioned FAT image ---" >> "${log}"
 rm -f "${img}"
 dd if=/dev/zero of="${img}" bs=1M count=16 >> "${log}" 2>&1
-mkfs.vfat "${img}" >> "${log}" 2>&1 || true
+printf 'label: dos\nstart=2048, size=28672, type=c\n' | sfdisk "${img}" >> "${log}" 2>&1 || true
+loop="$(losetup -Pf --show "${img}" 2>>"${log}")"
+echo "loop=${loop}" >> "${log}"
 mkdir -p "${mnt}"
-if mount -o loop "${img}" "${mnt}" >> "${log}" 2>&1; then
-	echo "R36S USB gadget test $(date -Is)" > "${mnt}/README.txt"
-	sync
-	umount "${mnt}" >> "${log}" 2>&1 || true
+if [ -n "${loop}" ] && [ -b "${loop}p1" ]; then
+	mkfs.vfat "${loop}p1" >> "${log}" 2>&1 || true
+	if mount "${loop}p1" "${mnt}" >> "${log}" 2>&1; then
+		echo "R36S USB gadget test $(date -Is)" > "${mnt}/README.txt"
+		sync
+		umount "${mnt}" >> "${log}" 2>&1 || true
+	fi
+	losetup -d "${loop}" >> "${log}" 2>&1 || true
 fi
 
 echo "--- disable wifi / switch port ---" >> "${log}"
@@ -56,7 +62,7 @@ echo "udc=${udc}" >> "${log}"
 if [ -n "${udc}" ]; then
 	echo "${udc}" > "${G}/UDC" >> "${log}" 2>&1
 	echo "bound $(cat /sys/class/udc/${udc}/state 2>/dev/null)" >> "${log}"
-	for i in $(seq 1 60); do
+	for i in $(seq 1 120); do
 		state="$(cat /sys/class/udc/${udc}/state 2>/dev/null)"
 		[ "${state}" = "configured" ] && break
 		sleep 1
