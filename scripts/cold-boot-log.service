@@ -1,0 +1,13 @@
+[Unit]
+Description=R36S cold-boot matrix logger
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/local/bin/cold-boot-log.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
