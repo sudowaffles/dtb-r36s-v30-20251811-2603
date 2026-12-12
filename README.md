@@ -83,9 +83,10 @@ bash scripts/suspend-report.sh
 ```
 
 The current validated profile is 60 Hz/29 MHz for both the kernel and U-Boot
-DTBs: 13/13 cold boots, 3/3 RTC-wake suspend cycles, SD SDR104 at 3.3 V, and
-the always-on speaker amplifier path (`use-ext-amplifier` without
-`spk-ctl-gpios`). Raw logs are archived under `docs/validation/`.
+DTBs: 10/10 final cold boots (13/13 pre-audio), 3/3 final RTC-wake suspend
+cycles, SD SDR104 at 3.3 V, and the always-on speaker amplifier path
+(`use-ext-amplifier` without `spk-ctl-gpios`). Raw logs are archived under
+`docs/validation/`.
 
 ## Hardware quirks
 

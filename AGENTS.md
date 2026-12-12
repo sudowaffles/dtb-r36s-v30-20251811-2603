@@ -3,7 +3,7 @@
 ## What this workspace is
 - Current state: git repo with `src/` (board DTS + pinned vendor DTSI), `build/` (generated DTBs), `scripts/`, `docs/`, and `archive/` (reference).
 - Board DTS: `src/rk3326-r36s-v30-2603.dts`. Vendor source is pinned in `vendor.lock`.
-- Validated: kernel and U-Boot DTBs at 60 Hz/29 MHz; 13/13 cold boots and 3/3 RTC-wake suspend cycles (2026-12-12).
+- Validated: kernel and U-Boot DTBs at 60 Hz/29 MHz; 10/10 final cold boots (13/13 pre-audio) and 3/3 final RTC-wake suspend cycles (2026-12-12).
 - Goal: author/rebase a clean **vendor Linux 4.4** DTB for this board that works on both **dArkOSen** and **dArkOS RE**. The archived DTBs are fact sources and regression references, not a base to patch.
 - Read first: `archive/docs/r36s-v30-hardware-reference.md` (rails/GPIO/panel) and `archive/docs/rk3326-r36s-v30-audit.md` (deep audit). The legacy docs are Indonesian; new docs must be English.
 
