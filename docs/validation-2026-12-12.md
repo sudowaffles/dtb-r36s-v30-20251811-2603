@@ -153,6 +153,14 @@ suspend cycles; the audio fix changes only the codec node.
 - `[pending]` Actual USB enumeration. Binding the UDC will disconnect WiFi
   because `wlan0` is on the same `dwc2` bus; this needs a serial console or a
   deliberate WiFi drop.
+- `[note]` Applying the official `OTG_fix.sh` (`vcc_host` on GPIO0_B7,
+  `rumble-gpio` on GPIO0_A0, PWM0 disabled) caused a **boot failure** on this
+  V30. The validated `70cb8885` DTB was restored. Do not apply that fix
+  blindly on this board.
+- `[verified]` An external flash drive briefly enumerated as `sda`/`sda1` on
+  the shared OTG/WiFi port before WiFi re-enumerated.
+- `[pending]` Test the dArkOSen `wifi_disable.sh`/`toggle_wifi.sh` port switch
+  without DTB changes; it requires a temporary WiFi drop.
 
 ## Known benign warnings
 

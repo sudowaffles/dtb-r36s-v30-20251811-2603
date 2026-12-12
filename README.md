@@ -99,3 +99,6 @@ cycles, SD SDR104 at 3.3 V, and the always-on speaker amplifier path
   `simple-audio-card,routing` must stay removed.
 - The official patcher expects `opp-1296000000`, `opp-520000000`, `DCDC_REG2`,
   `rk817,battery`, and `button-adc-deadzone`; keep those anchors.
+- Do not apply `OTG_fix.sh` on this V30: its `vcc_host`/GPIO15 and
+  `rumble-gpio`/GPIO0 changes caused a boot failure. Use the dArkOSen
+  `wifi_disable.sh` / `toggle_wifi.sh` USB port switch instead.
