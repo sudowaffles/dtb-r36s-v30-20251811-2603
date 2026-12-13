@@ -22,9 +22,11 @@ A DTB is a small file that tells Linux how the hardware is wired: which screen i
 
 | File | Needed? | What it is | Name on the card | MD5 |
 |---|---|---|---|---|
-| `rk3326-r36s-linux.dtb` | Yes | Kernel DTB: screen, sound, SD, battery | `rk3326-r36s-linux.dtb` | `c2413bf62ee5994c6acc16451f279b70` |
-| `rg351mp-uboot.dtb` | Yes | U-Boot DTB: boot logo timing | `rg351mp-uboot.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
-| `boot/boot.ini` | Yes, for dArkOSen | Tells U-Boot which DTB to load | `boot.ini` | `a5c0969f8715444c2849657e75537c84` |
+| [`rk3326-r36s-linux.dtb`](https://github.com/sudowaffles/dtb-r36s-v30-20251811/releases/download/v1.0/rk3326-r36s-linux.dtb) | Yes | Kernel DTB: screen, sound, SD, battery | `rk3326-r36s-linux.dtb` | `c2413bf62ee5994c6acc16451f279b70` |
+| [`rg351mp-uboot.dtb`](https://github.com/sudowaffles/dtb-r36s-v30-20251811/releases/download/v1.0/rg351mp-uboot.dtb) | Yes | U-Boot DTB: boot logo timing | `rg351mp-uboot.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
+| [`boot.ini`](https://github.com/sudowaffles/dtb-r36s-v30-20251811/releases/download/v1.0/boot.ini) | Yes, for dArkOSen | Tells U-Boot which DTB to load | `boot.ini` | `a5c0969f8715444c2849657e75537c84` |
+
+Download the three files from the [v1.0 release](https://github.com/sudowaffles/dtb-r36s-v30-20251811/releases/tag/v1.0). The MD5 above must match what you downloaded.
 
 Copy all three files into `BOOT`. The reference `boot.ini` already loads `rk3326-r36s-linux.dtb`:
 
@@ -315,6 +317,7 @@ scripts/      fetch, check, diff, patcher dry-run, install, runtime checks
 docs/         English hardware, QA, and build documentation
 docs/images/  board photos
 archive/docs/ legacy Indonesian audit docs (read-only)
+LICENSE       GPL-2.0 text
 vendor.lock   pinned vendor commit and file list
 ```
 
@@ -362,5 +365,7 @@ The board device tree is dual-licensed under **GPL-2.0-or-later OR MIT**, as dec
 ```text
 SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 ```
+
+The repository also ships the full GPL-2.0 text in [LICENSE](LICENSE).
 
 Vendor DTSI files under `src/vendor/` keep their upstream licenses. This is an unofficial community project with no warranty. Back up your device before testing.
