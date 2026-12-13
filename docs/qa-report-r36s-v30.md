@@ -40,6 +40,7 @@ tested binary is the reviewed source. No DTB was rebuilt or modified during QA.
 | QA-10 | Battery gauge | Auto | KNOWN ISSUE | `charge_counter=0`; capacity jumps 59→100→62 %; `CURRENT_NOW` implausible |
 | QA-11 | GPIO hygiene | Auto | PASS | 17 free, 77 sysfs LED, 86 hp-det, 112 panel reset, **116 unclaimed** |
 | QA-12 | Storage / SARADC | Auto | PASS | SDR104, 4-bit, 1.80 V, 150 MHz; ADC 504–508 raw (≈1.8 mV span, no drift) |
+| QA-13 | Patcher compatibility | Auto | PASS | `make patcher-dryrun`: all 7 anchors applied on a temp copy |
 | QA-M01 | Backlight sweep | Manual | PASS | 8→160→8, `actual_brightness` tracked exactly; clean, no flicker/tearing |
 | QA-M02 | Speaker audio | Manual | PASS | 440 Hz clear on both channels, no pop; 0 xruns, `period_size=12000` |
 | QA-M03 | Controls & sticks | Manual | PASS | 17/17 joypad codes, 2/2 volume, power; all 4 axes −1800…+1800, centre 0 |
@@ -49,7 +50,7 @@ tested binary is the reviewed source. No DTB was rebuilt or modified during QA.
 | QA-M07 | Suspend / resume | Manual | NOT RUN | Deferred; prior evidence 3/3 cycles on this DTB (`docs/validation-2026-12-12.md`) |
 | QA-M08 | Cold boot | Manual | NOT RUN | Deferred; prior evidence 10/10 boots on this DTB (`docs/validation-2026-12-12.md`) |
 
-Result counts: 16 PASS, 2 KNOWN ISSUE, 0 FAIL, 2 NOT RUN (20 checks total).
+Result counts: 17 PASS, 2 KNOWN ISSUE, 0 FAIL, 2 NOT RUN (21 checks total).
 
 ## Detail on the non-trivial results
 
@@ -103,6 +104,28 @@ Functional impact is low: the speaker is still muted on insertion, because that
 is done by the mechanical jack switch rather than by software. The only real
 gap is that userspace (ES/RetroArch) cannot observe jack state, so it cannot
 react to a plug event — for example by switching an audio output setting.
+
+### Patcher compatibility (QA-13)
+
+`make patcher-dryrun` runs `/opt/system/Advanced/dArkOSen_dtb_patcher_v1.2.sh`
+against a copy of the DTB in a temporary directory, with the patcher's `SRC_DIR`
+and `TARGET` rewritten so `/boot` is never touched.
+
+All seven compatibility anchors survived:
+
+```
+ok   cpu OPP 1368 inserted
+ok   cpu OPP 1512 inserted
+ok   gpu OPP 600 inserted
+ok   cpu max-volt raised to 1.4 V
+ok   DCDC_REG2 raised to 1.4 V
+ok   deadzone remains 384
+ok   battery calibration applied
+patcher dry-run passed
+```
+
+The `dtc` warnings emitted during the run come from the patcher recompiling the
+vendor tree and are pre-existing style/unit-address nits, not failures.
 
 ### Battery gauge (QA-10)
 

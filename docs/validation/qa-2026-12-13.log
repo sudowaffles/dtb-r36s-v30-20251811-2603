@@ -42,3 +42,14 @@ Path routing with plug removed:
 => Playback Path does NOT select transducer; mechanical jack switch routes shared amp output
 => no GPIO / EV_SW / ALSA jack detection exists on this board (hp-det-gpio inert, stock parity)
 Correction: earlier "SPK played speaker while plugged" was an unseated-plug artefact.
+
+=== QA-13 patcher compatibility (make patcher-dryrun) ===
+patched on temp copy only; /boot untouched
+ok cpu OPP 1368 inserted
+ok cpu OPP 1512 inserted
+ok gpu OPP 600 inserted
+ok cpu max-volt raised to 1.4 V
+ok DCDC_REG2 raised to 1.4 V
+ok deadzone remains 384
+ok battery calibration applied
+patcher dry-run passed
