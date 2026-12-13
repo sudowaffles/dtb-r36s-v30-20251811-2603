@@ -1,0 +1,45 @@
+=== suspend matrix start 2026-12-13T03:08:55-06:00 ===
+cycles=3 delay_s=5 dtb_md5=70cb88853ab51e64d95e7fa64aee066f
+=== cycle 1 start 2026-12-13T03:08:58-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec 13 09:09:04 2026
+=== cycle 1 end 2026-12-13T03:09:04-06:00 rc=0 ===
+[ 1849.204327] Enabling non-boot CPUs ...
+[ 1849.280534] Suspended for 0.723 seconds
+[ 1849.684834] PM: resume of devices complete after 412.621 msecs
+[ 1849.717382] PM: suspend exit 2026-12-13 08:21:23.437890423 UTC
+[ 4705.340090] PM: suspend entry 2026-12-13 09:08:59.091183836 UTC
+[ 4705.688668] Disabling non-boot CPUs ...
+[ 4705.773679] Enabling non-boot CPUs ...
+[ 4705.851623] Suspended for 4.398 seconds
+[ 4706.251571] PM: resume of devices complete after 409.260 msecs
+[ 4706.284654] PM: suspend exit 2026-12-13 09:09:04.434179661 UTC
+=== cycle 2 start 2026-12-13T03:09:07-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec 13 09:09:13 2026
+=== cycle 2 end 2026-12-13T03:09:13-06:00 rc=0 ===
+[ 4705.773679] Enabling non-boot CPUs ...
+[ 4705.851623] Suspended for 4.398 seconds
+[ 4706.251571] PM: resume of devices complete after 409.260 msecs
+[ 4706.284654] PM: suspend exit 2026-12-13 09:09:04.434179661 UTC
+[ 4710.013345] PM: suspend entry 2026-12-13 09:09:08.162995722 UTC
+[ 4710.513441] Disabling non-boot CPUs ...
+[ 4710.597440] Enabling non-boot CPUs ...
+[ 4710.674369] Suspended for 4.177 seconds
+[ 4711.075031] PM: resume of devices complete after 409.377 msecs
+[ 4711.123647] PM: suspend exit 2026-12-13 09:09:13.450409912 UTC
+=== cycle 3 start 2026-12-13T03:09:15-06:00 ===
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Sun Dec 13 09:09:21 2026
+=== cycle 3 end 2026-12-13T03:09:21-06:00 rc=0 ===
+[ 4710.597440] Enabling non-boot CPUs ...
+[ 4710.674369] Suspended for 4.177 seconds
+[ 4711.075031] PM: resume of devices complete after 409.377 msecs
+[ 4711.123647] PM: suspend exit 2026-12-13 09:09:13.450409912 UTC
+[ 4713.575162] PM: suspend entry 2026-12-13 09:09:15.902001952 UTC
+[ 4713.904374] Disabling non-boot CPUs ...
+[ 4713.989261] Enabling non-boot CPUs ...
+[ 4714.066817] Suspended for 4.607 seconds
+[ 4714.467015] PM: resume of devices complete after 409.568 msecs
+[ 4714.474708] PM: suspend exit 2026-12-13 09:09:21.409021368 UTC
+=== suspend matrix done 2026-12-13T03:09:23-06:00 ===

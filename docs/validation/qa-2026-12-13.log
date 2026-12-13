@@ -81,3 +81,13 @@ Final model:
   2. Charge LED, red, HARDWARE, lights whenever DC present, no software control
 User observation consistent: plugged = selected colour + red charge LED (2 lit).
 Corrections: AGENTS.md, README.md, hardware-notes.md, qa report QA-M05.
+
+=== QA-M07 suspend retest 2026-12-13 ===
+3/3 cycles rc=0, resume ~409ms each, all subsystems recovered
+mode 640x480p60, clk 29000, mmc0 SDR104 150MHz, wlan0 UP, ES active
+zero resume errors; raw log archived as suspend-matrix-2026-12-13.log
+=== QA-M08 cold boot 2026-12-13 ===
+4/4 cold boots PASS (4 distinct boot_id, uptime_at_log=27s each)
+each: mode 640x480p60, dtb 70cb8885, mmc0 SDR104 150MHz, errors empty
+raw log archived as cold-boot-matrix-2026-12-13.log
+method: cold-boot-log.service (test-only, removed after run)

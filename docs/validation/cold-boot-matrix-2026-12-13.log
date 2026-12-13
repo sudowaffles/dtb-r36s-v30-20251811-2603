@@ -1,0 +1,32 @@
+=== boot 2026-12-13T03:19:15-06:00 ===
+boot_id=eea8f041-3789-4446-8410-91035ff5a35d uptime_s=27 model=R36S-V30 2025-11-18 2603
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f mode=640x480p60
+dri=    Display mode: 640x480p60;	clk[29000] real_clk[29000] type[8] flag[8000000a];
+mmc0=clock:		150000000 Hz;actual clock:	150000000 Hz;bus width:	2 (4 bits);timing spec:	6 (sd uhs SDR104);signal voltage:	0 (1.80 V);
+battery=POWER_SUPPLY_STATUS=Discharging;POWER_SUPPLY_VOLTAGE_NOW=3538000;POWER_SUPPLY_CAPACITY=31; gpu_freq=400000000
+wifi=wlan0 UP 0c:c6:55:44:57:43 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+errors=
+=== boot 2026-12-13T03:20:17-06:00 ===
+boot_id=c81b2742-5c4c-4c82-8a25-71ae0bbe2a79 uptime_s=27 model=R36S-V30 2025-11-18 2603
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f mode=640x480p60
+dri=    Display mode: 640x480p60;	clk[29000] real_clk[29000] type[8] flag[8000000a];
+mmc0=clock:		150000000 Hz;actual clock:	150000000 Hz;bus width:	2 (4 bits);timing spec:	6 (sd uhs SDR104);signal voltage:	0 (1.80 V);
+battery=POWER_SUPPLY_STATUS=Discharging;POWER_SUPPLY_VOLTAGE_NOW=3526000;POWER_SUPPLY_CAPACITY=31; gpu_freq=400000000
+wifi=wlan0 UP 0c:c6:55:44:57:43 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+errors=
+=== boot 2026-12-13T03:21:20-06:00 ===
+boot_id=1b084624-3e32-47bb-9417-358637e95e58 uptime_s=27 model=R36S-V30 2025-11-18 2603
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f mode=640x480p60
+dri=    Display mode: 640x480p60;	clk[29000] real_clk[29000] type[8] flag[8000000a];
+mmc0=clock:		150000000 Hz;actual clock:	150000000 Hz;bus width:	2 (4 bits);timing spec:	6 (sd uhs SDR104);signal voltage:	0 (1.80 V);
+battery=POWER_SUPPLY_STATUS=Discharging;POWER_SUPPLY_VOLTAGE_NOW=3554000;POWER_SUPPLY_CAPACITY=33; gpu_freq=400000000
+wifi=wlan0 DOWN 0c:c6:55:44:57:43 <BROADCAST,MULTICAST> 
+errors=
+=== boot 2026-12-13T03:22:37-06:00 ===
+boot_id=d0ea06e0-5a40-4118-97bf-f9fb52cdc15d uptime_s=27 model=R36S-V30 2025-11-18 2603
+dtb_md5=70cb88853ab51e64d95e7fa64aee066f mode=640x480p60
+dri=    Display mode: 640x480p60;	clk[29000] real_clk[29000] type[8] flag[8000000a];
+mmc0=clock:		150000000 Hz;actual clock:	150000000 Hz;bus width:	2 (4 bits);timing spec:	6 (sd uhs SDR104);signal voltage:	0 (1.80 V);
+battery=POWER_SUPPLY_STATUS=Discharging;POWER_SUPPLY_VOLTAGE_NOW=3520000;POWER_SUPPLY_CAPACITY=30; gpu_freq=400000000
+wifi=wlan0 UP 0c:c6:55:44:57:43 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+errors=

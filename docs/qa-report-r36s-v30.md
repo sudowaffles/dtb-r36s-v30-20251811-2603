@@ -47,10 +47,10 @@ tested binary is the reviewed source. No DTB was rebuilt or modified during QA.
 | QA-M04 | Charging | Manual | PASS | `Discharging→Charging` on plug, reverse in 3 s; `ac.online` correct |
 | QA-M05 | LED | Manual | PASS | `gpio-77`: 1 = red, 0 = green, default green; separate red charge LED is hardware-driven |
 | QA-M06 | Headphone jack detect | Manual | KNOWN ISSUE | No GPIO or `EV_SW` reaction; routing is a mechanical jack switch |
-| QA-M07 | Suspend / resume | Manual | NOT RUN | Deferred; prior evidence 3/3 cycles on this DTB (`docs/validation-2026-12-12.md`) |
-| QA-M08 | Cold boot | Manual | NOT RUN | Deferred; prior evidence 10/10 boots on this DTB (`docs/validation-2026-12-12.md`) |
+| QA-M07 | Suspend / resume | Manual | PASS | 3/3 rtcwake cycles, `rc=0`, resume ~409 ms, all subsystems recovered |
+| QA-M08 | Cold boot | Manual | PASS | 4/4 cold boots, 4 distinct `boot_id`, 27 s uptime at log, zero errors |
 
-Result counts: 17 PASS, 2 KNOWN ISSUE, 0 FAIL, 2 NOT RUN (21 checks total).
+Result counts: 19 PASS, 2 KNOWN ISSUE, 0 FAIL, 0 NOT RUN (21 checks total).
 
 ## Detail on the non-trivial results
 
@@ -201,19 +201,26 @@ No blockers. Three follow-ups, all pre-existing and none DTB-blocking:
 
 ## Scope statement
 
-Suspend/resume and cold boot were not re-executed in this session; the same DTB
-`70cb8885` previously passed 3/3 suspend cycles and 10/10 cold boots. QA-M07 and
-QA-M08 are therefore marked NOT RUN rather than PASS, and no new claim is made
-about them here.
+Both deferred items were re-executed in this session on this DTB:
+
+- Suspend/resume (QA-M07): 3/3 cycles, resume ~409 ms, all subsystems
+  recovered (display, DSI clock, SD SDR104, WiFi, audio, input, ES).
+- Cold boot (QA-M08): 4/4 boots, each with a distinct `boot_id` and a 27 s
+  uptime at the time of logging, which only occurs on a genuine power-on.
+
+Raw logs: `docs/validation/suspend-matrix-2026-12-13.log` and
+`docs/validation/cold-boot-matrix-2026-12-13.log`. The cold-boot logger service
+used to collect this data is test-only tooling and was removed afterwards.
 
 ## Final verdict
 
 **GO FOR RELEASE.**
 
-The tested DTB is byte-identical to the reviewed build, all 12 automated checks
+The tested DTB is byte-identical to the reviewed build, all 13 automated checks
 pass apart from two documented platform limitations, and the manual sweep
 confirms display, speaker audio, headphone routing, all 17 gamepad buttons, all
-four analog axes, charging detection, and LED behaviour.
+four analog axes, charging detection, LED behaviour, 3/3 suspend cycles, and 4/4
+cold boots.
 
 The audio fix in `70cb8885` is now confirmed by human listening — speaker and
 headphone paths both produce clean output with no pop — which was the one
