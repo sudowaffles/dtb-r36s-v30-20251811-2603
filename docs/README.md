@@ -24,6 +24,12 @@ Start with the main [README](../README.md) for installation. This folder holds t
 
 The detailed pages expand on the summary in the main README.
 
+## Images
+
+`docs/images/` holds board photographs. The files are named `board-<revision>-<lot>` so photos of other lots are not mixed up:
+
+- `board-v30-20251118-2603.jpeg` — top side of the V30 board, PCB lot 2603
+
 ## Archive
 
 `archive/docs/` contains the original Indonesian audit and hardware reference:

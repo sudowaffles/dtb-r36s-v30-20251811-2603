@@ -2,6 +2,10 @@
 
 A custom device tree (DTB) for the **R36S V30 (2025-11-18, PCB lot 2603)**. It brings back the stock 60 Hz screen timing, the speaker amplifier, and 3.3 V SD-card startup for the vendor Rockchip 4.4 kernel used by dArkOSen and dArkOS RE.
 
+<img src="docs/images/board-v30-20251118-2603.jpeg" width="360" alt="R36S V30 board, PCB lot 2603, top view">
+
+*Board top side. The `R36S-V30 2025-11-18` silkscreen is how you confirm the lot before flashing anything.*
+
 ![Board](https://img.shields.io/badge/board-R36S%20V30%20%C2%B7%20lot%202603-blue)
 ![Panel](https://img.shields.io/badge/panel-NV3051D%20640%C3%97480-informational)
 ![Kernel](https://img.shields.io/badge/kernel-4.4.189%20vendor-orange)
@@ -309,6 +313,7 @@ boot/         reference boot.ini (DTB file-name contract)
 build/        generated DTBs and preprocessed DTS (not committed)
 scripts/      fetch, check, diff, patcher dry-run, install, runtime checks
 docs/         English hardware, QA, and build documentation
+docs/images/  board photos
 archive/docs/ legacy Indonesian audit docs (read-only)
 vendor.lock   pinned vendor commit and file list
 ```
