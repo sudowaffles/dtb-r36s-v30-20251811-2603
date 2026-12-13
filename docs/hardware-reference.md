@@ -6,7 +6,7 @@ PMIC: RK817 at I2C0 `0x20`
 Kernel: vendor Rockchip 4.4.189, aarch64
 DTB source: `src/rk3326-r36s-v30-2603.dts`
 
-This document consolidates the verified hardware facts for this board in English. It is the deep reference behind the main [README](../README.md). The original Indonesian audit documents remain in `archive/docs/` as provenance and are not duplicated here.
+This document consolidates the verified hardware facts for this board in English. It is the deep reference behind the main [README](../README.md).
 
 All runtime checks are read-only.
 
@@ -154,7 +154,7 @@ Global number = bank base + pin, where `gpio0 = 0`, `gpio1 = 32`, `gpio2 = 64`, 
 | 112 | gpio3 PC0 | Panel reset | `reset-gpios` | active low |
 | 116 | gpio3 PC4 | **unclaimed** | — | driving high **mutes** the speaker |
 
-Full pin dump and pinctrl groups are in `archive/docs/r36s-v30-hardware-reference.md` §2. The table above is the set that a DTB author is likely to touch.
+For a full pin dump, read `/sys/kernel/debug/pinctrl/*/pinmux-pins` on the device. The table above is the set that a DTB author is likely to touch.
 
 ### 4.2 Traps
 
@@ -359,7 +359,5 @@ make validate
 - `docs/qa-report-r36s-v30.md` — validation report, 19 PASS / 2 known limitations.
 - `docs/validation-2026-12-12.md` — cold boot, suspend, audio, LED, and OTG evidence.
 - `docs/battery-gauge.md` — gauge root cause and driver excerpts.
-- `archive/docs/r36s-v30-hardware-reference.md` — original full pin/rail reference (Indonesian).
-- `archive/docs/rk3326-r36s-v30-audit.md` — deep audit of the older 78 Hz DTB (Indonesian).
 
 Values reflect the tested unit. Re-check GPIO ownership and regulator state on your own board.

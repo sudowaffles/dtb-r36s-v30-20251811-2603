@@ -1,11 +1,11 @@
 # AGENTS.md — R36S V30 (RK3326) DTB workspace
 
 ## What this workspace is
-- Current state: git repo with `src/` (board DTS + pinned vendor DTSI), `build/` (generated DTBs), `scripts/`, `docs/`, and `archive/docs/` (legacy audit docs).
+- Current state: git repo with `src/` (board DTS + pinned vendor DTSI), `build/` (generated DTBs), `scripts/`, and `docs/`.
 - Board DTS: `src/rk3326-r36s-v30-2603.dts`. Vendor source is pinned in `vendor.lock`.
 - Validated: kernel and U-Boot DTBs at 60 Hz/29 MHz; 10/10 final cold boots (13/13 pre-audio) and 3/3 final RTC-wake suspend cycles (2026-12-12).
 - Goal: author/rebase a clean **vendor Linux 4.4** DTB for this board that works on both **dArkOSen** and **dArkOS RE**. The stock V30 DTB is the fact source and regression reference, not a base to patch.
-- Read first: `archive/docs/r36s-v30-hardware-reference.md` (rails/GPIO/panel) and `archive/docs/rk3326-r36s-v30-audit.md` (deep audit). The legacy docs are Indonesian; new docs must be English.
+- Read first: `docs/hardware-reference.md` (rails/GPIO/panel) and `docs/qa-report-r36s-v30.md` (test evidence). Docs are English only.
 
 ## This host IS the target device
 - `uname -m` = `aarch64`, kernel `4.4.189`, `/proc/device-tree/model` = `R36S-V30 2025-11-18 2603`.
@@ -56,10 +56,9 @@
 - U-Boot DTB is now 60 Hz (`scripts/uboot-60hz.sh` + `scripts/install-uboot.sh`). Keep it in sync with the kernel panel timing.
 
 ## Repo conventions
-- New files go under `src/`, `build/`, `boot/`, `scripts/`, `docs/`, or `archive/docs/`; keep the root limited to `AGENTS.md`, `Makefile`, `README.md`, `.gitignore`, and `vendor.lock`.
+- New files go under `src/`, `build/`, `boot/`, `scripts/`, or `docs/`; keep the root limited to `AGENTS.md`, `Makefile`, `README.md`, `.gitignore`, `LICENSE`, and `vendor.lock`.
 - Use English for code, comments, docs, and commit messages. DTS nodes/properties are kebab-case; labels are snake_case.
 - Use atomic conventional commits (`type(scope): imperative summary`, <72 chars). One hardware fix per commit; each commit must pass the compile check.
-- `archive/docs/` is reference-only; do not edit or delete its files unless explicitly asked.
 
 ## Safety
 - Back up every `/boot/*.dtb` (`.bak`) and keep a known-good DTB on the FAT partition before testing. A bad DTB can stop boot.

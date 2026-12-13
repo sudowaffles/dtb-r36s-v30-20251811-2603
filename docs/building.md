@@ -29,7 +29,6 @@ boot/boot.ini                  reference boot.ini (file-name contract)
 build/                         generated files (ignored by git)
 scripts/                       fetch, check, diff, install, validation
 docs/                          English documentation
-archive/docs/                  legacy Indonesian audit docs (read-only)
 vendor.lock                    pinned upstream commit and file list
 ```
 

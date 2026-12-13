@@ -316,7 +316,6 @@ build/        generated DTBs and preprocessed DTS (not committed)
 scripts/      fetch, check, diff, patcher dry-run, install, runtime checks
 docs/         English hardware, QA, and build documentation
 docs/images/  board photos
-archive/docs/ legacy Indonesian audit docs (read-only)
 LICENSE       GPL-2.0 text
 vendor.lock   pinned vendor commit and file list
 ```
@@ -344,7 +343,6 @@ Please include:
 - One hardware fix per commit. Every commit must pass `make check`.
 - Test the official patcher on a copy before changing its anchors (`make patcher-dryrun`).
 - Write code, comments, docs, and commit messages in English.
-- `archive/docs/` is reference-only. Do not edit or delete it.
 
 ### Credits
 

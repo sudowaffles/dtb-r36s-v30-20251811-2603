@@ -30,16 +30,6 @@ The detailed pages expand on the summary in the main README.
 
 - `board-v30-20251118-2603.jpeg` — top side of the V30 board, PCB lot 2603
 
-## Archive
-
-`archive/docs/` contains the original Indonesian audit and hardware reference:
-
-- `archive/docs/r36s-v30-hardware-reference.md`
-- `archive/docs/rk3326-r36s-v30-audit.md`
-- `archive/docs/laporan-audit-dtb-r36s-v30.md`
-
-They are kept for historical reference and are not maintained.
-
 ## Validation logs
 
 `docs/validation/` contains raw logs from validation runs:
