@@ -24,7 +24,7 @@ suspend cycles; the audio fix changes only the codec node.
   `37f12e8af0c3648ea6133d1601d53875`.
 - `[verified]` U-Boot panel timing is now 29 MHz, 46/2/44, 165/2/14,
   `pixelclk-active=1`, matching the kernel DTB.
-- `[verified]` Only the seven timing properties changed; init sequence,
+- `[verified]` Only the panel timing properties changed; init sequence,
   phandles, backlight, and regulators are unchanged.
 - `[verified]` Boot after installing the U-Boot DTB succeeded; cold-boot entry
   13 reported `640x480p60`, SD SDR104, and no filtered errors.

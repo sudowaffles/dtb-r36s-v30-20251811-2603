@@ -119,7 +119,7 @@ The panel timing matches the ArkOS "Panel 4" NV3051D profile. It is not a generi
 - DSI deferred probe (`-517`) is transient and recovers; final state is VOP active at 29 MHz.
 - No DSI underflow was observed in QA.
 
-The U-Boot DTB uses the same seven timing properties, so the boot logo and Linux run at the same mode. Only the timing properties differ from the shipped U-Boot DTB; the init sequence, backlight, and regulators are unchanged.
+The U-Boot DTB uses the same panel timing properties, so the boot logo and Linux run at the same mode. Only the timing properties differ from the shipped U-Boot DTB; the init sequence, backlight, and regulators are unchanged.
 
 ### 3.2 Panel quirks
 

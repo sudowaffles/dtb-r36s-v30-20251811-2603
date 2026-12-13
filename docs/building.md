@@ -64,7 +64,7 @@ build/rk3326-r36s-v30-2603.pre.dts
 build/rk3326-r36s-linux.dtb
 ```
 
-The preprocessed DTS is kept so you can inspect the expanded source. The DTB is not committed (`.gitignore` ignores `build/*` except `.gitkeep`).
+The preprocessed DTS is kept so you can inspect the expanded source. The DTB is not committed (`.gitignore` ignores `build/*` except `.gitkeep`). The Makefile tracks the pinned vendor DTSI files and their headers, so a change under `src/vendor/` triggers a rebuild.
 
 Equivalent raw commands, if `make` is unavailable:
 
@@ -170,7 +170,7 @@ scripts/uboot-60hz.sh
 CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb
 ```
 
-- `uboot-60hz.sh` copies the shipped U-Boot DTB and changes only the seven panel timing properties. The init sequence, phandles, backlight, and regulators are untouched.
+- `uboot-60hz.sh` copies the shipped U-Boot DTB and changes only the panel timing properties (clock, porches, sync lengths, and pixel clock polarity). The init sequence, phandles, backlight, and regulators are untouched.
 - `install-uboot.sh` backs up `/boot/rg351mp-uboot.dtb` and writes the new file.
 - The card file must keep the name `rg351mp-uboot.dtb`.
 
@@ -187,7 +187,7 @@ Only when the `root=` line matches your image:
 CONFIRM=yes make install-bootini
 ```
 
-The installer writes a timestamped backup of `/boot/boot.ini` and prints the new MD5. After installing, confirm the load line still names the installed DTB:
+The installer writes a timestamped backup of `/boot/boot.ini` (if it exists) and prints the new MD5. After installing, confirm the load line still names the installed DTB:
 
 ```bash
 make bootini-check
