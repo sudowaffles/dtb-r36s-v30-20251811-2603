@@ -339,10 +339,10 @@ This project builds on the work of the R36S, ArkOS, dArkOSen, and ROCKNIX commun
 
 - [lcdyk0517/arkos4clone](https://github.com/lcdyk0517/arkos4clone) — the initial DTB and ArkOS/dArkOS porting reference for this project.
 - Hardkernel and Rockchip for the vendor RK3326 device trees and the ODROID-GO3 joypad driver.
-- `djparentx/rg351-kernel-dArkOSen` for the pinned vendor kernel tree.
-- dArkOSen and dArkOS RE for the CFW integration and hardware detection.
-- ArkOS and ROCKNIX for the panel, LED, and handheld conventions.
-- `icefirex/nixos-r36s` for the NV3051D "Panel 4" reference timing.
+- [djparentx/rg351-kernel-dArkOSen](https://github.com/djparentx/rg351-kernel-dArkOSen) for the pinned vendor kernel tree.
+- [djparentx/dArkOSen-R36S](https://github.com/djparentx/dArkOSen-R36S) and [southoz/dArkOSRE-R36](https://github.com/southoz/dArkOSRE-R36) for the CFW integration and hardware detection.
+- [ArkOS](https://github.com/christianhaitian/arkos) and [ROCKNIX](https://github.com/ROCKNIX/distribution) for the panel, LED, and handheld conventions.
+- [icefirex/nixos-r36s](https://github.com/icefirex/nixos-r36s) for the NV3051D "Panel 4" reference timing.
 - The testers and maintainers who reported board variants, cold-boot results, and audio findings.
 
 ### License
