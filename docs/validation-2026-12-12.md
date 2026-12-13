@@ -37,7 +37,9 @@ suspend cycles; the audio fix changes only the codec node.
 
 - `[verified]` GPIO77 is owned by sysfs (userspace bicolor LED).
 - `[verified]` GPIO112 is owned by `reset-gpios` (panel reset).
-- `[verified]` GPIO116 is owned by `spk-ctl`, output high (speaker amp enabled).
+- `[corrected]` GPIO116 is **unclaimed by design**; it does not appear in
+  `debugfs` and must stay that way. See the correction note at the end of this
+  document.
 - `[verified]` GPIO17 is no longer claimed by a heartbeat LED.
 - `[verified]` GPIO86 is owned by headphone detection, input high.
 - `[verified]` GPIO3 is SD card detect, GPIO11 is DC detect.
@@ -202,3 +204,24 @@ suspend cycles; the audio fix changes only the codec node.
 - `docs/validation/otg-gadget-test-partitioned-2026-12-12.log` (USB gadget, partitioned image)
 
 The raw logs were archived here and removed from `/boot` after validation.
+
+## Corrections
+
+### 2026-12-13: GPIO116 ownership
+
+The GPIO section originally stated:
+
+> `[verified]` GPIO116 is owned by `spk-ctl`, output high (speaker amp enabled).
+
+That was wrong, and it contradicted the Audio section of the same document,
+which already said GPIO116 must stay unclaimed. Runtime checks during the
+2026-12-13 QA session confirmed:
+
+- `gpio-116` does not appear in `/sys/kernel/debug/gpio` at all.
+- The codec logs `rk817-codec: lookup for GPIO spk-ctl failed`, because the DTB
+  deliberately has no `spk-ctl-gpios` property.
+- The speaker works with the pin unclaimed.
+
+Current wording: GPIO116 is unclaimed by design and must remain so. Driving it
+high mutes the speaker amplifier. See `docs/qa-report-r36s-v30.md` (QA-08,
+QA-11) for the evidence.
