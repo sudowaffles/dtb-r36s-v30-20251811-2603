@@ -1,0 +1,44 @@
+=== QA SESSION 2026-12-13 ===
+kernel: 4.4.189 #1 SMP Thu Oct 1 02:03:12 UTC 2026
+kernel dtb md5: 70cb88853ab51e64d95e7fa64aee066f
+uboot  dtb md5: 37f12e8af0c3648ea6133d1601d53875
+git HEAD: b6640d5
+QA-M01 backlight sweep: PASS (clean, actual==requested at 8,24,48,80,112,160,112,64,24,8)
+QA-M02 audio: PASS
+  speaker SPK 440Hz clear, no pop (2 runs incl. 3-loop)
+  HP: headphones only
+  SPK: speaker forced even with plug inserted
+  SPK_HP: speaker when unplugged (440Hz heard), headphones-only when plugged
+  => SPK_HP auto-switch works via RK817 internal jack sense
+  => Headphone Jack ctl stays off / gpio-86 stays in hi (GPIO86 detect unused, known limitation)
+  0 route failures, 0 xruns, period_size 12000
+QA-M03 controls: PASS
+  event2 GO-Super Gamepad: 17/17 codes seen
+    544,545,546,547 DPAD; 304/305/307/308 B/A/X/Y; 310/311 L1/R1; 312/313 L2/R2;
+    704,705,706,707,708 F1-F5 (L3,R3,Select,Start,FN)
+  event3 odroidgo3-keys: 114,115 VOL-/+ ; event0 pwrkey 116 press+release
+  ABS_X/Y/RX/RY: min=-1800 max=1800 last=0 (full range, zero centre drift)
+QA-M04 charging: PASS
+  Discharging -> Charging at plug (ac online 1); Charging -> Discharging on unplug (3s)
+  gauge anomaly: 59% -> 60% -> 100% in 33s; then 62% after unplug (known rk817_battery hack)
+  usb.online=0, VOLTAGE_MAX=4200 vs ac 4200000 (known 1000x unit bug)
+QA-M05 LED: PASS (userspace)
+  gpio-77 hi -> lo shortly after plug-in, stays lo after unplug; no /sys/class/leds entries
+  gpio-77 owned by "sysfs" (ArkOS script), not a kernel LED class
+QA-M06 jack detect: KNOWN LIMITATION (stock parity)
+  simple-audio-card,hp-det-gpio = <0xbb 0x16 0x01> identical in stock and ours (GPIO2 22 = GPIO86)
+  never asserts: Headphone Jack ctl off, gpio-86 in hi, zero EV_SW events on 2 plug cycles
+  SPK_HP still auto-mutes speaker correctly -> functional impact minimal
+
+=== QA-M06 RETEST 2026-12-13 (jack detect) ===
+Sampling: 20 Hz, nanosecond timestamps, 243 samples -> gpio-86 all "hi", 0 transitions
+GPIO snapshot/diff of all 28 tracked pins across insertion: NO pin changed
+event1 (rockchip,rk817-codec Headphones): 0 EV_SW events across 5 plug cycles
+Headphone Jack ALSA ctl (numid=5): stayed "off"
+Path routing with plug FULLY seated:
+  HP -> headphones; SPK -> headphones; SPK_HP -> headphones
+Path routing with plug removed:
+  HP -> speaker; SPK -> speaker; SPK_HP -> speaker
+=> Playback Path does NOT select transducer; mechanical jack switch routes shared amp output
+=> no GPIO / EV_SW / ALSA jack detection exists on this board (hp-det-gpio inert, stock parity)
+Correction: earlier "SPK played speaker while plugged" was an unseated-plug artefact.
