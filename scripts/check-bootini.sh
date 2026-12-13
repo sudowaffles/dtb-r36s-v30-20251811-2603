@@ -49,6 +49,8 @@ if [ "${name}" != "${expect}" ]; then
 	exit 1
 fi
 
+echo "ok   ${bootini}:${lineno} loads ${name}"
+
 if [ -f "${bootdir}/Image" ] || [ "${bootdir}" = "/boot" ]; then
 	if [ ! -f "${bootdir}/${name}" ]; then
 		echo "FAIL: ${bootini}:${lineno} loads '${name}' but ${bootdir}/${name} is missing" >&2
@@ -59,5 +61,3 @@ if [ -f "${bootdir}/Image" ] || [ "${bootdir}" = "/boot" ]; then
 else
 	echo "note: ${bootdir} is not a boot partition; DTB existence not checked"
 fi
-
-echo "ok   ${bootini}:${lineno} loads ${name}"
