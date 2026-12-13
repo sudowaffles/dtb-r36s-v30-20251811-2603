@@ -51,7 +51,7 @@ Reference stock file for rollback:
 ### LEDs
 
 - GPIO77 is the bicolor power LED: `1` = red, `0` = green, default green.
-- Corrected `led-low-color` from the stock `"blue"` to `"green"`, matching the measured colour. The vendor kernel does not consume this property.
+- Corrected `led-low-color` from the stock `"blue"` to `"green"`, matching the measured colour. The vendor kernel exposes no consumer for this property.
 - Removed the bogus GPIO17 `heartbeat` node.
 - The separate red charge LED is hardware-driven; GPIO11 is the `rk817_dc_det` input, not an LED.
 

@@ -164,7 +164,7 @@ Full pin dump and pinctrl groups are in `archive/docs/r36s-v30-hardware-referenc
 
 ### 4.2 Traps
 
-1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The DTB says `led-low-color = "green"`; the stock DTB said `"blue"`, which was wrong for this hardware. The property is not consumed by the vendor kernel.
+1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The DTB says `led-low-color = "green"`; the stock DTB said `"blue"`, which was wrong for this hardware. The vendor kernel exposes no consumer for this property.
 2. **GPIO17 is not an LED.** The archived DTB attached a `heartbeat` trigger there. This DTB removes it. Other variants use GPIO17 as `bat_low_gpio`; this board does not.
 3. **GPIO116 must stay unclaimed.** This DTB has no `spk-ctl-gpios`. Forcing the pin high mutes the amplifier. The stock-like `use-ext-amplifier` path works with the pin free.
 4. **GPIO110 has no debounce.** The vendor pinctrl driver reports missing `set_debounce`; rely on `card-detect-delay` (800 ms).
@@ -363,6 +363,6 @@ make validate
 - `docs/battery-gauge.md` — gauge root cause and driver excerpts.
 - `docs/hardware-notes.md` — short fact sheet used during development.
 - `archive/docs/r36s-v30-hardware-reference.md` — original full pin/rail reference (Indonesian).
-- `archive/docs/rk3326-r36s-v30-audit.md` — deep audit of the archived 78 Hz DTB (Indonesian).
+- `archive/docs/rk3326-r36s-v30-audit.md` — deep audit of the older 78 Hz DTB (Indonesian).
 
 Runtime claims are only as good as the last check. Re-verify GPIO ownership and regulator state before acting on this document.
