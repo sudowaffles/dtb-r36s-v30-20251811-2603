@@ -11,6 +11,7 @@ DTBs live in `archive/` and are kept for regression comparison only.
 ```text
 src/                 board DTS + pinned vendor DTSI
 build/               generated DTBs (not committed)
+boot/                reference boot.ini (DTB file-name contract)
 scripts/             fetch, check, diff, patcher dry-run, install, runtime checks
 archive/             reference docs and DTBs (read-only)
 docs/                English hardware notes and decisions
@@ -58,7 +59,42 @@ CONFIRM=yes make install
 
 The installer always writes a timestamped `.bak` next to the target. Keep the
 FAT `/boot` partition readable from a PC so a known-good DTB can be restored if
-a test image fails to boot.
+a test image fails to boot. Before writing anything, `make install` verifies
+that `/boot/boot.ini` loads the exact same file name; see below.
+
+## boot.ini and the DTB file name (critical)
+
+U-Boot does not search for the kernel DTB. It loads it by the exact file name
+written in `/boot/boot.ini`:
+
+```text
+load mmc 1:1 ${dtb_loadaddr} rk3326-r36s-linux.dtb
+```
+
+- The name must match a real file in the FAT `/boot` partition.
+- The name must match the DTB this project installs
+  (`rk3326-r36s-linux.dtb`). `make install` checks this and aborts on a
+  mismatch unless you pass `FORCE=yes`.
+- If you rename the DTB, edit `boot.ini` in the same step.
+- Missing name: U-Boot stops at the `load` line and the device does not boot.
+- Wrong name that still exists (for example `rk3326-rg351mp-linux.dtb`): the
+  device boots that other DTB, so none of the fixes in this repository apply.
+- `boot.ini` is not immutable. An OS update or a vendor `bootini` helper can
+  rewrite it; re-run `make bootini-check` after any OS update.
+- `rg351mp-uboot.dtb` is read by the bootloader itself and is not referenced
+  from `boot.ini`, so changing it needs no `boot.ini` edit.
+
+The reference copy is `boot/boot.ini`. Its `root=` line matches the validated
+dArkOSen image (`/dev/mmcblk0p2`); keep your own line if your image uses a
+UUID or another partition.
+
+```bash
+make bootini-check                 # read-only check of /boot/boot.ini
+CONFIRM=yes make install-bootini   # optional; backs up and replaces boot.ini
+```
+
+Recovery: keep the FAT partition readable from a PC, keep the `.bak` files, and
+always restore a `boot.ini`/DTB pair that uses the same file name.
 
 ## U-Boot DTB (60 Hz)
 

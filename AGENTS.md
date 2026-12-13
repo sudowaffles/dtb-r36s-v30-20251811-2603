@@ -47,11 +47,16 @@
 - `model` becomes `/proc/cpuinfo Hardware`. RE's `r36_config.sh` matches it against `/boot/dtb/r36_devices.ini`. Prefer the stock model `R36S-V30 2025-11-18 2603`; a descriptive model can make RE fall back to `variant=unknown`.
 - `/opt/system/Advanced/dArkOSen_dtb_patcher_v1.2.sh` rewrites `/boot/*linux.dtb` in place. Keep its anchors: `opp-1296000000` in `cpu0-opp-table`, `opp-520000000` in `gpu-opp-table`, `rockchip,max-volt`, `DCDC_REG2` `regulator-max-microvolt`, `compatible = "rk817,battery"` + `design_capacity`, and `button-adc-deadzone`. Test it on a copy first.
 - Keep `chosen.bootargs` empty; each CFW's `boot.ini` supplies the cmdline.
+- `boot.ini` is the DTB file-name contract: U-Boot loads the DTB by the exact
+  name on its `load mmc ... ${dtb_loadaddr} <name>` line. Keep it
+  `rk3326-r36s-linux.dtb`; `make bootini-check` and the `make install` preflight
+  enforce it. Reference copy: `boot/boot.ini`. `rg351mp-uboot.dtb` is loaded by
+  the bootloader itself, not from `boot.ini`.
 - Audio: the vendor codec has no analog DAPM widgets. `simple-audio-card,routing` must be absent. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `volume-min-db`; do **not** add `spk-ctl-gpios` (GPIO116 high mutes the amp).
 - U-Boot DTB is now 60 Hz (`scripts/uboot-60hz.sh` + `scripts/install-uboot.sh`). Keep it in sync with the kernel panel timing.
 
 ## Repo conventions
-- New files go under `src/`, `build/`, `scripts/`, `docs/`, or `archive/`; keep the root limited to `AGENTS.md`, `Makefile`, `README.md`, `.gitignore`, and `vendor.lock`.
+- New files go under `src/`, `build/`, `boot/`, `scripts/`, `docs/`, or `archive/`; keep the root limited to `AGENTS.md`, `Makefile`, `README.md`, `.gitignore`, and `vendor.lock`.
 - Use English for code, comments, docs, and commit messages. DTS nodes/properties are kebab-case; labels are snake_case.
 - Use atomic conventional commits (`type(scope): imperative summary`, <72 chars). One hardware fix per commit; each commit must pass the compile check.
 - `archive/` is reference-only; do not edit or delete its files unless explicitly asked.

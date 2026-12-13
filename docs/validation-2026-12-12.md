@@ -33,6 +33,20 @@ suspend cycles; the audio fix changes only the codec node.
 - `[verified]` Visual confirmation: the U-Boot logo runs at 60 Hz without a
   mode switch.
 
+## boot.ini
+
+- `[verified]` `/boot/boot.ini` md5 `c54fdc8334d648ca18b976f5351ce317`
+  loads `rk3326-r36s-linux.dtb` (line 13), the installed kernel DTB.
+- `[verified]` `make bootini-check` passes: exactly one DTB load line, the name
+  matches, and the file exists in `/boot`.
+- `[verified]` `make install` runs the same preflight and aborts on a name
+  mismatch; `FORCE=yes` skips it.
+- `[verified]` Reference copy `boot/boot.ini` md5
+  `a5c0969f8715444c2849657e75537c84`; it differs from the installed file only by
+  the warning comment header.
+- `[verified]` Simulated mismatch (`rk3326-rg351mp-linux.dtb`) and a missing DTB
+  file are both rejected with a non-zero exit.
+
 ## GPIO
 
 - `[verified]` GPIO77 is owned by sysfs (userspace bicolor LED).
