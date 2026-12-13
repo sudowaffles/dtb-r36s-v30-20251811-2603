@@ -88,62 +88,68 @@ Some V30 cards shipped with an older 78 Hz DTB that had several problems. This D
 - **Compatibility:** the model string matches the stock V30 file, `bootargs` stays empty, and the seven anchors used by `dArkOSen_dtb_patcher_v1.2.sh` are intact (`make patcher-dryrun` passes).
 - **Controls:** QA checked all 17 gamepad buttons, both sticks, both volume keys, and the power key.
 
-## Install the kernel DTB
+## Install
 
-You only need a file manager. The `BOOT` partition is FAT32, so Windows, Linux, and Android can all write to it.
+> [!CAUTION]
+> Back up both original DTBs before you copy anything:
+>
+> - `rk3326-r36s-linux.dtb` — kernel DTB
+> - `rg351mp-uboot.dtb` — U-Boot DTB (boot logo)
+>
+> Save each one as `.bak`, and keep a copy on your computer or phone. If the new file fails, these backups are your way back.
 
-> [!TIP]
-> Short version: back up `rk3326-r36s-linux.dtb` to `rk3326-r36s-linux.dtb.bak`, copy the new DTB into `BOOT`, keep the exact name, then reboot.
+The normal path only needs a file manager. The `BOOT` partition is FAT32, so Windows, macOS, Linux, and Android can all write to it.
 
-### Step 1 — Back up the old DTB first
+### Step 1 — Back up both original DTBs
 
-Do this before you copy the new file.
+Do this first. It is the same on every operating system.
 
 1. Power the console off completely. Hold the power button until it shuts down.
 2. Put the SD card in your computer or phone.
 3. Open the `BOOT` partition.
-4. Find `rk3326-r36s-linux.dtb`. **Copy** it, then rename the copy to `rk3326-r36s-linux.dtb.bak`.
-5. Copy the `.bak` file to your computer or phone as well. A backup that only lives on the same card cannot help if the card fails.
-6. If you plan to replace the U-Boot DTB, copy `rg351mp-uboot.dtb` to `rg351mp-uboot.dtb.bak` too.
+4. Copy `rk3326-r36s-linux.dtb`, then rename the copy to `rk3326-r36s-linux.dtb.bak`.
+5. Copy `rg351mp-uboot.dtb`, then rename the copy to `rg351mp-uboot.dtb.bak`.
+6. Copy both `.bak` files to your computer or phone.
+7. Eject the card safely.
+
+> [!NOTE]
+> Copy, don't move. Keep the originals in `BOOT` until the new files are ready.
 
 If your computer hides file extensions, turn them on first. On Windows: **View → Show → File name extensions**.
 
-> [!CAUTION]
-> Copy, don't move. If you rename the only DTB and the new copy fails, the console has nothing to boot.
-
 ### Step 2 — Copy the new kernel DTB
 
-Use one of the three sections below. In every case, check that the `.bak` file from Step 1 is already in `BOOT` before you overwrite anything.
+Insert the card again. How you open `BOOT` depends on your OS. Linux terminal users can skip the second insert and do both steps in one mount.
 
-#### Windows
+#### Windows, macOS, or Android
 
-1. Insert the SD card. Two or three drive letters may appear.
-2. Open the `BOOT` drive in File Explorer.
-3. Turn on file name extensions: **View → Show → File name extensions**. This stops names like `rk3326-r36s-linux.dtb.bak.dtb`.
-4. Check that `rk3326-r36s-linux.dtb.bak` is there.
-5. Copy the new `rk3326-r36s-linux.dtb` into `BOOT` and confirm **Replace the file in the destination**.
-6. Right-click the `BOOT` drive and choose **Eject**. Wait for the safe-to-remove message.
-7. Put the card back in the console and power on.
+1. Open the `BOOT` partition in your file manager.
+2. Copy the new `rk3326-r36s-linux.dtb` into `BOOT` and replace the old file.
+3. Eject the card safely.
+4. Put the card back in the console.
 
-> [!NOTE]
-> Windows may show **"You need to format the disk"** for the Linux `ROOTFS` partition (btrfs). Click **Cancel**. Do not format any partition. The `EASYROMS` partition is exFAT and is normally readable.
+| Platform | Extra step |
+|---|---|
+| Windows | Turn on file name extensions. If Windows asks to format the Linux `ROOTFS` partition, click **Cancel**. |
+| macOS | Eject `BOOT` from Finder before removing the card. |
+| Android | Use a USB-C OTG card reader. Choose **File transfer / MTP**, then eject the drive in **Settings → Storage**. |
 
 #### Linux
 
-With a file manager, open `BOOT`, check the `.bak` file, copy the new DTB in, then eject.
+With a file manager, use the same steps as above.
 
-With a terminal:
+With a terminal, back up and copy in one mount:
 
 ```bash
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
 sudo mkdir -p /mnt/r36s-boot
 sudo mount /dev/disk/by-label/BOOT /mnt/r36s-boot
 
-# 1. Back up the old DTB
+# Back up the kernel DTB
 sudo cp -v /mnt/r36s-boot/rk3326-r36s-linux.dtb \
            /mnt/r36s-boot/rk3326-r36s-linux.dtb.bak
 
-# 2. Copy the new DTB
+# Copy the new kernel DTB
 sudo cp -v rk3326-r36s-linux.dtb /mnt/r36s-boot/
 
 sync
@@ -152,20 +158,6 @@ sudo umount /mnt/r36s-boot
 
 If `by-label/BOOT` is ambiguous, use the device name from `lsblk` (for example `/dev/sdb1`).
 
-#### Android
-
-1. Power the console off and remove the SD card.
-2. Connect the card with a USB-C OTG card reader.
-3. Open **Files**, **Material Files**, or **Solid Explorer** and allow access to the USB drive.
-4. Open `BOOT` and copy `rk3326-r36s-linux.dtb`. Rename the copy to `rk3326-r36s-linux.dtb.bak`.
-5. Copy the original DTB to internal storage as a second backup.
-6. Copy the new DTB into `BOOT` and confirm the overwrite.
-7. Eject the drive: **Settings → Storage → USB drive → Eject** (the wording varies by vendor).
-8. Remove the reader, put the card back, and power on.
-
-> [!TIP]
-> If Android opens a file-transfer prompt, choose **File transfer / MTP**, not charging. Some phones need the reader connected before you open the file manager.
-
 ### Step 3 — Keep the exact name
 
 > [!IMPORTANT]
@@ -173,7 +165,7 @@ If `by-label/BOOT` is ambiguous, use the device name from `lsblk` (for example `
 > `load mmc 1:1 ${dtb_loadaddr} rk3326-r36s-linux.dtb`
 > A missing name stops the boot at U-Boot. A different name boots a different file.
 
-If you already renamed it, edit that one line in `boot.ini` to match, or rename the file back. `rg351mp-uboot.dtb` is read by the bootloader itself and is **not** listed in `boot.ini`, so replacing it needs no edit.
+If you already renamed it, edit that one line in `boot.ini` to match, or rename the file back. `rg351mp-uboot.dtb` is read by the bootloader itself and is **not** listed in `boot.ini`.
 
 ### Step 4 — Boot and check
 
@@ -201,12 +193,11 @@ certutil -hashfile rk3326-r36s-linux.dtb MD5
 
 ### U-Boot DTB (optional)
 
-The U-Boot DTB sets the boot logo timing. It is separate from the kernel DTB. The kernel boots fine without changing it; the logo may still run at 78 Hz and switch when Linux starts.
+Step 1 already backed up `rg351mp-uboot.dtb`.
 
-1. Back up `rg351mp-uboot.dtb` to `rg351mp-uboot.dtb.bak`.
-2. Copy `rg351mp-uboot-60hz.dtb` into `BOOT`.
-3. Rename the copy to exactly `rg351mp-uboot.dtb`, replacing the original.
-4. Reboot and watch the logo.
+1. Copy `rg351mp-uboot-60hz.dtb` into `BOOT`.
+2. Rename the copy to exactly `rg351mp-uboot.dtb`, replacing the original.
+3. Reboot and watch the logo.
 
 > [!WARNING]
 > Do not copy the kernel DTB over the U-Boot name, or the U-Boot file over the kernel name. They are different files. If the console stops booting after a U-Boot change, restore `rg351mp-uboot.dtb.bak`.
