@@ -45,7 +45,7 @@ tested binary is the reviewed source. No DTB was rebuilt or modified during QA.
 | QA-M02 | Speaker audio | Manual | PASS | 440 Hz clear on both channels, no pop; 0 xruns, `period_size=12000` |
 | QA-M03 | Controls & sticks | Manual | PASS | 17/17 joypad codes, 2/2 volume, power; all 4 axes −1800…+1800, centre 0 |
 | QA-M04 | Charging | Manual | PASS | `Discharging→Charging` on plug, reverse in 3 s; `ac.online` correct |
-| QA-M05 | LED | Manual | PASS | `gpio-77` toggles after charge change (userspace-driven via sysfs) |
+| QA-M05 | LED | Manual | PASS | `gpio-77`: 1 = red, 0 = green; default green; no charge indication |
 | QA-M06 | Headphone jack detect | Manual | KNOWN ISSUE | No GPIO or `EV_SW` reaction; routing is a mechanical jack switch |
 | QA-M07 | Suspend / resume | Manual | NOT RUN | Deferred; prior evidence 3/3 cycles on this DTB (`docs/validation-2026-12-12.md`) |
 | QA-M08 | Cold boot | Manual | NOT RUN | Deferred; prior evidence 10/10 boots on this DTB (`docs/validation-2026-12-12.md`) |
@@ -142,10 +142,29 @@ this project.
 ### LED (QA-M05)
 
 There are no `/sys/class/leds` entries; `gpio-77` is owned by `sysfs` and driven
-by ArkOS userspace. A 20 Hz capture recorded `hi → lo` shortly after plug-in,
-remaining `lo` after unplug, confirming the LED tracks charge state with script
-latency. `gpio-17` is **not** claimed, so the earlier erroneous `heartbeat`
-assignment has not regressed.
+by ArkOS userspace. The colour mapping was established by driving the pin
+directly:
+
+| `gpio-77` | Colour |
+|---|---|
+| `1` | red |
+| `0` | green |
+
+`fix_power_led` sets `0` at boot, so the **default colour is green**. The user
+can switch to red with `/usr/local/bin/Change LED to Red.sh`, which also swaps
+`batt_life_warning.py` to its `.red` variant so the choice persists. That daemon
+re-asserts the selected colour every 30 s and blinks red when capacity is at or
+below 10%.
+
+There is **no charging indicator**. The daemon never reads `ac/online`, so the
+LED shows the selected colour whether or not the charger is connected; a
+charging device with the default setting shows green. An earlier reading in this
+session of a `hi -> lo` transition during charging was the daemon normalising
+the pin back to the selected colour, not a charge-state signal — that
+interpretation has been withdrawn.
+
+`gpio-17` is **not** claimed, so the earlier erroneous `heartbeat` assignment
+has not regressed.
 
 ## Failed items and actionable fixes
 

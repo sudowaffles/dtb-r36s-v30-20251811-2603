@@ -53,3 +53,18 @@ ok DCDC_REG2 raised to 1.4 V
 ok deadzone remains 384
 ok battery calibration applied
 patcher dry-run passed
+
+=== LED polarity verification 2026-12-13 ===
+Direct drive (batt_led stopped):
+  gpio-77 = 1 -> RED   (user observed)
+  gpio-77 = 0 -> GREEN (user observed)
+Userspace mechanism:
+  fix_power_led        : export 77, direction out, value 0 -> green at boot (DEFAULT)
+  batt_life_warning.py : forces selected colour every 30s; blinks red at capacity <=10%
+  Change LED to Red.sh : value 1 + swaps daemon to .red variant (persistent choice)
+  Change LED to Green.sh: value 0 + swaps daemon to .green variant
+Charge indication: NONE. Daemon never reads ac/online.
+  Measured while charging (ac_online=1): gpio77=0 -> GREEN.
+  Earlier "hi->lo during charge" was the daemon normalising to selected colour,
+  NOT a charge signal. Previous interpretation withdrawn.
+Corrections applied: AGENTS.md, README.md, docs/hardware-notes.md, qa report QA-M05
