@@ -2,12 +2,16 @@
 set -euo pipefail
 
 dtb="${1:?usage: check.sh <dtb>}"
-root="$(cd "$(dirname "$0")/.." && pwd)"
-out="${root}/build/check.dts"
 
-dtc -I dtb -O dts -o "${out}" "${dtb}" 2>"${root}/build/check.err"
-if grep -q 'FATAL ERROR' "${root}/build/check.err"; then
-	cat "${root}/build/check.err" >&2
+tmpdir="${TMPDIR:-/tmp/opencode}"
+mkdir -p "${tmpdir}"
+out="$(mktemp "${tmpdir}/check-XXXXXX.dts")"
+err="${out}.err"
+trap 'rm -f "${out}" "${err}"' EXIT
+
+dtc -I dtb -O dts -o "${out}" "${dtb}" 2>"${err}"
+if grep -q 'FATAL ERROR' "${err}"; then
+	cat "${err}" >&2
 	exit 1
 fi
 
