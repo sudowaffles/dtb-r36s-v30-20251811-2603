@@ -11,7 +11,7 @@ DTB     := $(BUILD)/rk3326-r36s-linux.dtb
 
 CPPFLAGS := -nostdinc -I$(VENDOR) -I$(VENDOR)/include -undef -D__DTS__ -x assembler-with-cpp
 
-.PHONY: all dtb check diff patcher-dryrun install validate clean
+.PHONY: all dtb check diff patcher-dryrun install bootini-check install-bootini validate clean
 
 all: check
 
@@ -38,6 +38,12 @@ patcher-dryrun: $(DTB)
 
 install: check
 	./scripts/install.sh $(DTB)
+
+bootini-check:
+	./scripts/check-bootini.sh /boot/boot.ini rk3326-r36s-linux.dtb
+
+install-bootini:
+	./scripts/install-bootini.sh boot/boot.ini
 
 validate:
 	./scripts/validate-runtime.sh

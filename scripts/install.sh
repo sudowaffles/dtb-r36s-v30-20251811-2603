@@ -8,6 +8,13 @@ stamp="$(date +%Y%m%d-%H%M%S)"
 [ -f "${dtb}" ] || { echo "missing: ${dtb}" >&2; exit 1; }
 [ -f "${target}" ] || { echo "missing target: ${target}" >&2; exit 1; }
 
+check="$(cd "$(dirname "$0")" && pwd)/check-bootini.sh"
+if [ "${FORCE:-no}" != "yes" ]; then
+	"${check}" /boot/boot.ini "$(basename "${target}")"
+else
+	echo "warning: skipping boot.ini preflight (FORCE=yes)"
+fi
+
 if [ "${CONFIRM:-no}" != "yes" ]; then
 	echo "dry run: not writing to ${target}"
 	echo "would back up to ${target}.bak.${stamp}"
