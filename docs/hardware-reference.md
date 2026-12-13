@@ -8,12 +8,6 @@ DTB source: `src/rk3326-r36s-v30-2603.dts`
 
 This document consolidates the verified hardware facts for this board in English. It is the deep reference behind the main [README](../README.md). The original Indonesian audit documents remain in `archive/docs/` as provenance and are not duplicated here.
 
-Legend:
-
-- `[verified]` — observed on the running device or in the stock 2603 DTB.
-- `[assumption]` — an engineering decision that still needs a hardware test.
-- `[pending]` — not validated yet.
-
 All runtime checks are read-only.
 
 ## 1. Board identity and boot contract
@@ -117,7 +111,7 @@ The panel timing matches the ArkOS "Panel 4" NV3051D profile. It is not a generi
 - `dsi_in_vopb` and `route_dsi` are enabled; VOPB drives the DSI output.
 - Backlight defaults to level 51 of 0–160, matching the stock 2603 DTB.
 - DSI deferred probe (`-517`) is transient and recovers; final state is VOP active at 29 MHz.
-- No DSI underflow was observed in QA.
+- No DSI underflow was observed during validation.
 
 The U-Boot DTB uses the same panel timing properties, so the boot logo and Linux run at the same mode. Only the timing properties differ from the shipped U-Boot DTB; the init sequence, backlight, and regulators are unchanged.
 
@@ -164,7 +158,7 @@ Full pin dump and pinctrl groups are in `archive/docs/r36s-v30-hardware-referenc
 
 ### 4.2 Traps
 
-1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The DTB says `led-low-color = "green"`; the stock DTB said `"blue"`, which was wrong for this hardware. The vendor kernel exposes no consumer for this property.
+1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The DTB says `led-low-color = "green"`; the stock DTB said `"blue"`, which did not match this hardware. The vendor kernel exposes no consumer for this property.
 2. **GPIO17 is not an LED.** The archived DTB attached a `heartbeat` trigger there. This DTB removes it. Other variants use GPIO17 as `bat_low_gpio`; this board does not.
 3. **GPIO116 must stay unclaimed.** This DTB has no `spk-ctl-gpios`. Forcing the pin high mutes the amplifier. The stock-like `use-ext-amplifier` path works with the pin free.
 4. **GPIO110 has no debounce.** The vendor pinctrl driver reports missing `set_debounce`; rely on `card-detect-delay` (800 ms).
@@ -233,6 +227,8 @@ This board has no GPIO-based jack-detect signal. The property is inert but harml
 | SPI NOR | none |
 
 Both `dwmmc` nodes (`ff370000` and `ff380000`) use `vccio_sd` and `vcc_sd`. The SDIO node is present but has no card in normal use.
+
+Storage testing used one SanDisk 64 GB card (`SB64G`). A wider card matrix has not been run; cards that need a different initial voltage may behave differently.
 
 ## 7. Battery and charger
 
@@ -315,6 +311,8 @@ These must not drift:
 | `bootargs` | empty in the DTB; CFW `boot.ini` supplies the command line |
 | Kernel DTB name | `rk3326-r36s-linux.dtb`, referenced by `boot.ini` |
 | Patcher anchors | `opp-1296000000`, `opp-520000000`, `rockchip,max-volt`, `DCDC_REG2` max microvolt, `rk817,battery` + `design_capacity`, `button-adc-deadzone` |
+| CPU voltage ceiling | `rockchip,max-volt = 1.35 V`; the official patcher may raise it to 1.4 V for overclocking |
+| CPU clock | dArkOSen `darkosen-oc` caps the policy at 1296 MHz; the DTB does not raise it |
 | Audio | no `simple-audio-card,routing`; no `spk-ctl-gpios` |
 | LED | no GPIO17 heartbeat; no `bat_low_gpio` on GPIO77 |
 | SD | `uboot_mode` present on LDO5/LDO6 |
@@ -356,13 +354,12 @@ make bootini-check
 make validate
 ```
 
-## 13. Provenance
+## 13. Sources
 
-- `docs/qa-report-r36s-v30.md` — final QA sign-off, 19 PASS / 2 KNOWN ISSUE.
+- `docs/qa-report-r36s-v30.md` — validation report, 19 PASS / 2 known limitations.
 - `docs/validation-2026-12-12.md` — cold boot, suspend, audio, LED, and OTG evidence.
 - `docs/battery-gauge.md` — gauge root cause and driver excerpts.
-- `docs/hardware-notes.md` — short fact sheet used during development.
 - `archive/docs/r36s-v30-hardware-reference.md` — original full pin/rail reference (Indonesian).
 - `archive/docs/rk3326-r36s-v30-audit.md` — deep audit of the older 78 Hz DTB (Indonesian).
 
-Runtime claims are only as good as the last check. Re-verify GPIO ownership and regulator state before acting on this document.
+Values reflect the tested unit. Re-check GPIO ownership and regulator state on your own board.
