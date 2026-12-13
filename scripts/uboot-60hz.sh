@@ -5,7 +5,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="${1:-/boot/rg351mp-uboot.dtb}"
-out="${2:-${root}/build/rg351mp-uboot-60hz.dtb}"
+out="${2:-${root}/build/rg351mp-uboot.dtb}"
 node="/dsi@ff450000/panel@0/display-timings/60Hz"
 
 [ -f "${src}" ] || { echo "missing input: ${src}" >&2; exit 1; }

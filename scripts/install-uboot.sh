@@ -5,7 +5,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=scripts/lib-install.sh
 . "${here}/lib-install.sh"
 
-dtb="${1:-build/rg351mp-uboot-60hz.dtb}"
+dtb="${1:-build/rg351mp-uboot.dtb}"
 target="/boot/rg351mp-uboot.dtb"
 
 SCRIPT_PATH="${here}/$(basename "$0")"
