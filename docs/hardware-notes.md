@@ -23,7 +23,7 @@ hardware test before release.
 
 ## GPIO
 
-- `[verified]` GPIO77 is the bicolor LED (1 = red, 0 = blue).
+- `[verified]` GPIO77 is the bicolor LED (1 = red, 0 = green; default green, red is user-selectable).
 - `[verified]` GPIO17 is not an LED; the old heartbeat node was wrong.
 - `[verified]` GPIO116 must stay unclaimed; forcing it high with `spk-ctl-gpios` mutes the speaker.
 - `[verified]` GPIO112 is panel reset.

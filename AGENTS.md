@@ -36,7 +36,7 @@
 
 ## Non-obvious hardware facts
 - Panel: NV3051D 640×480, 4-lane, reset GPIO112. Current active = **29 MHz / 60 Hz**. The previous active DTB was 58 MHz / 78 Hz (inherited from `rg351mp`). Use 60 Hz as the stable default; 78 Hz only with explicit validation.
-- LED is **GPIO77** (sysfs: 1=red, 0=blue). GPIO17 is **not** an LED; the previous active DTB's `heartbeat` there was wrong. GPIO116 must stay unclaimed; driving it high mutes the speaker.
+- LED is **GPIO77** (sysfs: 1=red, 0=green; default green, red is user-selectable). GPIO17 is **not** an LED; the previous active DTB's `heartbeat` there was wrong. GPIO116 must stay unclaimed; driving it high mutes the speaker.
 - The previous active DTB's `bat_low_gpio` wrongly pointed at **GPIO77** (same pin as the LED). Stock omits it.
 - `vcc_ddr` readback of 500 mV is a DCDC3 feedback-mode artifact; never "fix" it from sysfs.
 - Do not add `resets` to PVTM; the vendor DTSI never defined them.
