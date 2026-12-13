@@ -337,6 +337,7 @@ Please include:
 
 This project builds on the work of the R36S, ArkOS, dArkOSen, and ROCKNIX communities:
 
+- [lcdyk0517/arkos4clone](https://github.com/lcdyk0517/arkos4clone) — the initial DTB and ArkOS/dArkOS porting reference for this project.
 - Hardkernel and Rockchip for the vendor RK3326 device trees and the ODROID-GO3 joypad driver.
 - `djparentx/rg351-kernel-dArkOSen` for the pinned vendor kernel tree.
 - dArkOSen and dArkOS RE for the CFW integration and hardware detection.
