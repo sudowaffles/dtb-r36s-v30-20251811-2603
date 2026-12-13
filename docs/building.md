@@ -105,7 +105,7 @@ make check
 - battery node present
 - 763-word panel init sequence
 
-A build that fails `make check` is not releasable.
+A build that fails `make check` should not be published.
 
 ## Compare with a reference DTB
 
@@ -209,7 +209,7 @@ Test-only helpers under `scripts/` may modify the running OS. Do not ship them o
 - `suspend-matrix.sh`, `suspend-report.sh`
 - `otg-host-test.sh`, `otg-gadget-test.sh`
 
-Raw logs from the release validation are archived in `docs/validation/`. The QA summary is `docs/qa-report-r36s-v30.md`.
+Raw logs from the release validation are archived in `docs/validation/`. The validation report is `docs/qa-report-r36s-v30.md`.
 
 ## Making a change
 
@@ -237,7 +237,7 @@ Read `AGENTS.md` before changing the DTS. It documents the compatibility contrac
 
 ## Reproducibility
 
-The release QA compared the deployed files with the repository artifacts:
+The release validation compared the deployed files with the repository artifacts:
 
 | Artifact | MD5 |
 |---|---|

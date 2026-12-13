@@ -3,7 +3,6 @@
 Release date: 2026-12-13
 Board: R36S V30, 2025-11-18, PCB lot 2603
 Kernel: vendor Rockchip 4.4.189
-Status: GO FOR RELEASE (QA sign-off)
 
 ## Artifacts
 
@@ -13,7 +12,7 @@ Status: GO FOR RELEASE (QA sign-off)
 | `rg351mp-uboot.dtb` | Yes | `37f12e8af0c3648ea6133d1601d53875` |
 | `boot.ini` | Yes, for dArkOSen | `a5c0969f8715444c2849657e75537c84` |
 
-QA was performed on kernel `70cb8885` + U-Boot `37f12e8a`, and both deployed DTBs matched the build artifacts. A post-QA source correction changed one unused string, `led-low-color`, from `blue` to `green`; the current kernel hash is `c2413bf6`. All compile and patcher checks pass, and `make diff` against the QA binary shows only that string.
+Validation ran on kernel `70cb8885` + U-Boot `37f12e8a`, and both deployed DTBs matched the build artifacts. A later source change edited one unused string, `led-low-color`, from `blue` to `green`; the current kernel hash is `c2413bf6`. All compile and patcher checks pass, and `make diff` against the validated binary shows only that string.
 
 Reference stock files for rollback:
 
@@ -93,7 +92,7 @@ Tested configuration:
 
 Raw logs: `docs/validation/`. Full report: `docs/qa-report-r36s-v30.md`.
 
-## Known issues
+## Known limitations
 
 | Issue | Effect | Workaround |
 |---|---|---|
@@ -104,7 +103,7 @@ Raw logs: `docs/validation/`. Full report: `docs/qa-report-r36s-v30.md`.
 | `OTG_fix.sh` | Caused a boot failure on this board. | Do not apply it. |
 | `vcc_ddr` readback | Reports 500 mV. | DCDC3 feedback artifact; ignore. |
 | Rumble | Motor not populated. | No haptics. |
-| dArkOS RE | Same vendor kernel, but run-time QA is pending. | Treat as expected-compatible, not fully tested. |
+| dArkOS RE | Same vendor kernel, but runtime testing on RE has not been completed. | Treat as expected-compatible, not fully tested. |
 
 ## Upgrade notes
 

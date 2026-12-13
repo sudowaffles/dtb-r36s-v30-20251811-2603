@@ -123,7 +123,7 @@ keep a safe cutoff and plausible charge-full/internal values.
 - A voltage-only gauge on a 1S battery with ~1 A load and ~180 mOhm internal
   resistance can move tens of percent when the load changes.
 
-## Assessment of commonly repeated explanations
+## Common explanations
 
 Community write-ups about the R36S battery indicator circulate widely. Their
 accuracy is mixed when checked against this unit:
@@ -133,14 +133,12 @@ accuracy is mixed when checked against this unit:
 | No dedicated fuel-gauge chip | Mostly true | No external gauge. The RK817 has a coulomb counter, but this kernel has no `rk817_fg` driver and `charge_count` is never updated, so the reading falls back to voltage. |
 | Voltage sag under heavy load | True, separate cause | Load drops terminal voltage and the percentage follows immediately. It explains mid-game drops, but not the 59% -> 100% jump observed here, which happened while charging. |
 | Generic OS voltage-to-percentage curve | Partly true | The curve is not in the OS; it is the vendor kernel's RG351P function (3300-3900 mV). It is generic in the sense that one curve serves all units. |
-| Wrong, generic, or cloned DTB | **Not true here** | This DTB's battery node is identical to the stock V30: same `ocv_table` (3300...4046 mV), same `design_capacity` (3380), same thresholds. Only the dead `"rk817_fg"` compatible differs. Editing the DTB cannot fix the percentage. |
+| Wrong, generic, or cloned DTB | **Not the cause on this unit** | This DTB's battery node is identical to the stock V30: same `ocv_table` (3300...4046 mV), same `design_capacity` (3380), same thresholds. Only the dead `"rk817_fg"` compatible differs. Editing the DTB cannot fix the percentage. |
 | Cell ageing | Plausible, unverified | Would steepen the real curve, but cannot be confirmed without cell data. |
 
-The single most important point for this repository: the battery node matches
-stock byte-for-byte in every value the driver actually uses, so DTB tuning is
-not a viable fix.
+The key point: the battery node matches stock byte-for-byte in every value the driver actually uses, so DTB tuning is not a viable fix.
 
-## Release guidance
+## Recommendations
 
 - Do not change DTB battery values to chase the percentage.
 - Document the battery gauge as a known kernel/dArkOSen limitation.
