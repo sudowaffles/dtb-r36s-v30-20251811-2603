@@ -3,7 +3,7 @@ set -euo pipefail
 
 dtb="${1:?usage: check.sh <dtb>}"
 
-tmpdir="${TMPDIR:-/tmp/opencode}"
+tmpdir="${TMPDIR:-/tmp}"
 mkdir -p "${tmpdir}"
 out="$(mktemp "${tmpdir}/check-XXXXXX.dts")"
 err="${out}.err"
