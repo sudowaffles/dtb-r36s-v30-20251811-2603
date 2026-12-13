@@ -7,8 +7,6 @@ base="https://raw.githubusercontent.com/${repo}/${ref}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 vendor="${root}/src/vendor"
 
-mkdir -p "${vendor}/include/dt-bindings/input"
-
 fetch() {
 	local src="$1" dst="$2"
 	mkdir -p "$(dirname "${dst}")"
