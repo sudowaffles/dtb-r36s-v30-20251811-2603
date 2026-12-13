@@ -9,10 +9,10 @@ Status: GO FOR RELEASE (QA sign-off)
 
 | File | Required | MD5 |
 |---|---|---|
-| `rk3326-r36s-linux.dtb` | Yes | `70cb88853ab51e64d95e7fa64aee066f` |
+| `rk3326-r36s-linux.dtb` | Yes | `c2413bf62ee5994c6acc16451f279b70` |
 | `rg351mp-uboot-60hz.dtb` | Optional | `37f12e8af0c3648ea6133d1601d53875` |
 
-The deployed kernel DTB and U-Boot DTB were byte-identical to these build artifacts during QA.
+QA was performed on kernel `70cb8885` + U-Boot `37f12e8a`, and both deployed files matched the build artifacts. A post-QA source correction changed one unused string, `led-low-color`, from `blue` to `green`; the current kernel hash is `c2413bf6`. All compile and patcher checks pass, and `make diff` against the QA binary shows only that string.
 
 Reference stock file for rollback:
 
@@ -51,6 +51,7 @@ Reference stock file for rollback:
 ### LEDs
 
 - GPIO77 is the bicolor power LED: `1` = red, `0` = green, default green.
+- Corrected `led-low-color` from the stock `"blue"` to `"green"`, matching the measured colour. The vendor kernel does not consume this property.
 - Removed the bogus GPIO17 `heartbeat` node.
 - The separate red charge LED is hardware-driven; GPIO11 is the `rk817_dc_det` input, not an LED.
 
@@ -113,7 +114,7 @@ Raw logs: `docs/validation/`. Full report: `docs/qa-report-r36s-v30.md`.
 
    ```bash
    md5sum /boot/rk3326-r36s-linux.dtb
-   # 70cb88853ab51e64d95e7fa64aee066f
+   # c2413bf62ee5994c6acc16451f279b70
 
    cat /proc/device-tree/model
    # R36S-V30 2025-11-18 2603

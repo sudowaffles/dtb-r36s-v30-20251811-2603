@@ -14,12 +14,12 @@ A clean, board-specific Linux device tree for the **R36S V30 (2025-11-18, PCB lo
 
 | File | Required? | What it is | MD5 |
 |---|---|---|---|
-| `rk3326-r36s-linux.dtb` | Yes | Kernel device tree | `70cb88853ab51e64d95e7fa64aee066f` |
+| `rk3326-r36s-linux.dtb` | Yes | Kernel device tree | `c2413bf62ee5994c6acc16451f279b70` |
 | `rg351mp-uboot-60hz.dtb` | Optional | U-Boot device tree (boot logo timing) | `37f12e8af0c3648ea6133d1601d53875` |
 
 Use the file from the release archive, or build the same DTB with `make dtb`. On the SD card, the U-Boot file must stay named `rg351mp-uboot.dtb` (see [U-Boot DTB](#u-boot-dtb-optional)).
 
-The validated pair is kernel `70cb8885` + U-Boot `37f12e8a`, checked on dArkOSen with kernel 4.4.189. dArkOS RE uses the same vendor kernel; run-time QA on RE is still pending.
+QA signed off kernel `70cb8885` + U-Boot `37f12e8a` on dArkOSen. The current kernel build is `c2413bf6`; the only binary delta is the unused `led-low-color` string (`blue` → `green`), and all compile and patcher checks pass. dArkOS RE uses the same vendor kernel; run-time QA on RE is still pending.
 
 ## Hardware compatibility
 
@@ -151,7 +151,7 @@ On the console (terminal or SSH):
 
 ```bash
 md5sum /boot/rk3326-r36s-linux.dtb
-# 70cb88853ab51e64d95e7fa64aee066f
+# c2413bf62ee5994c6acc16451f279b70
 
 cat /proc/device-tree/model
 # R36S-V30 2025-11-18 2603

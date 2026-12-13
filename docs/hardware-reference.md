@@ -26,7 +26,7 @@ All runtime checks are read-only.
 | U-Boot DTB | `rg351mp-uboot.dtb` | `/boot`, loaded by the bootloader |
 | Boot config | `boot.ini` | loads the kernel DTB by exact file name |
 | Stock DTB MD5 | `a5e03533b03de7206364f8339581b4b1` | `/boot/dtb/r36s/R36S-V30 2025-18-11 2603/` |
-| Project DTB MD5 | `70cb88853ab51e64d95e7fa64aee066f` | `build/rk3326-r36s-linux.dtb` |
+| Project DTB MD5 | `c2413bf62ee5994c6acc16451f279b70` | `build/rk3326-r36s-linux.dtb` |
 | Project U-Boot MD5 | `37f12e8af0c3648ea6133d1601d53875` | `build/rg351mp-uboot-60hz.dtb` |
 
 ### 1.1 `boot.ini` file-name contract
@@ -164,7 +164,7 @@ Full pin dump and pinctrl groups are in `archive/docs/r36s-v30-hardware-referenc
 
 ### 4.2 Traps
 
-1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The vendor property `led-low-color` still says `"blue"`, matching the stock DTB, but the measured colour is green.
+1. **GPIO77 is the power LED.** ArkOS userspace drives it through sysfs (`1` = red, `0` = green; default green). It is not registered under `/sys/class/leds`. The DTB says `led-low-color = "green"`; the stock DTB said `"blue"`, which was wrong for this hardware. The property is not consumed by the vendor kernel.
 2. **GPIO17 is not an LED.** The archived DTB attached a `heartbeat` trigger there. This DTB removes it. Other variants use GPIO17 as `bat_low_gpio`; this board does not.
 3. **GPIO116 must stay unclaimed.** This DTB has no `spk-ctl-gpios`. Forcing the pin high mutes the amplifier. The stock-like `use-ext-amplifier` path works with the pin free.
 4. **GPIO110 has no debounce.** The vendor pinctrl driver reports missing `set_debounce`; rely on `card-detect-delay` (800 ms).

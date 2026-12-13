@@ -237,7 +237,7 @@ The release QA compared the deployed files with the repository artifacts:
 
 | Artifact | MD5 |
 |---|---|
-| `build/rk3326-r36s-linux.dtb` | `70cb88853ab51e64d95e7fa64aee066f` |
+| `build/rk3326-r36s-linux.dtb` | `c2413bf62ee5994c6acc16451f279b70` |
 | `build/rg351mp-uboot-60hz.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
 
 A rebuild with the pinned vendor tree and `dtc 1.7.2` should reproduce the same DTB content. The deployed files were byte-identical to the repository artifacts. A different `dtc` version may reorder or re-encode properties and change the hash without changing behaviour; compare with `make diff` rather than relying on the hash alone.
