@@ -97,6 +97,7 @@ cycles, SD SDR104 at 3.3 V, and the always-on speaker amplifier path
 - Panel is NV3051D 640x480. Stock 2603 timing is 29 MHz / 60 Hz; the previous
   active DTB used 58 MHz / 78 Hz.
 - LED is GPIO77 (userspace: 1 = red, 0 = green; default green). GPIO17 is not an LED.
+- A separate red charge LED is hardware-driven and lights whenever the charger is connected. GPIO11 is `rk817_dc_det`, an input, not an LED.
 - Speaker amp must stay always-on: do not add `spk-ctl-gpios`; driving GPIO116 high mutes it. Use `use-ext-amplifier`, `spk-mute-delay-ms`, and `volume-min-db`.
 - `vcc_ddr` readback is invalid because DCDC3 runs in feedback mode.
 - The vendor RK817 codec has no analog DAPM widgets, so

@@ -45,7 +45,7 @@ tested binary is the reviewed source. No DTB was rebuilt or modified during QA.
 | QA-M02 | Speaker audio | Manual | PASS | 440 Hz clear on both channels, no pop; 0 xruns, `period_size=12000` |
 | QA-M03 | Controls & sticks | Manual | PASS | 17/17 joypad codes, 2/2 volume, power; all 4 axes −1800…+1800, centre 0 |
 | QA-M04 | Charging | Manual | PASS | `Discharging→Charging` on plug, reverse in 3 s; `ac.online` correct |
-| QA-M05 | LED | Manual | PASS | `gpio-77`: 1 = red, 0 = green; default green; no charge indication |
+| QA-M05 | LED | Manual | PASS | `gpio-77`: 1 = red, 0 = green, default green; separate red charge LED is hardware-driven |
 | QA-M06 | Headphone jack detect | Manual | KNOWN ISSUE | No GPIO or `EV_SW` reaction; routing is a mechanical jack switch |
 | QA-M07 | Suspend / resume | Manual | NOT RUN | Deferred; prior evidence 3/3 cycles on this DTB (`docs/validation-2026-12-12.md`) |
 | QA-M08 | Cold boot | Manual | NOT RUN | Deferred; prior evidence 10/10 boots on this DTB (`docs/validation-2026-12-12.md`) |
@@ -141,9 +141,11 @@ this project.
 
 ### LED (QA-M05)
 
-There are no `/sys/class/leds` entries; `gpio-77` is owned by `sysfs` and driven
-by ArkOS userspace. The colour mapping was established by driving the pin
-directly:
+There are **two independent LEDs**, and only one is software-visible.
+
+**1. Power LED (bicolor, `gpio-77`)** — owned by `sysfs`, driven by ArkOS
+userspace, and never registered under `/sys/class/leds`. The colour mapping was
+established by driving the pin directly:
 
 | `gpio-77` | Colour |
 |---|---|
@@ -156,12 +158,21 @@ can switch to red with `/usr/local/bin/Change LED to Red.sh`, which also swaps
 re-asserts the selected colour every 30 s and blinks red when capacity is at or
 below 10%.
 
-There is **no charging indicator**. The daemon never reads `ac/online`, so the
-LED shows the selected colour whether or not the charger is connected; a
-charging device with the default setting shows green. An earlier reading in this
-session of a `hi -> lo` transition during charging was the daemon normalising
-the pin back to the selected colour, not a charge-state signal — that
-interpretation has been withdrawn.
+**2. Charge LED (red)** — lights automatically whenever the charger is
+connected. It is entirely hardware-driven: no GPIO, no `/sys/class/leds` entry,
+and no DTB node. A GPIO snapshot/diff between charging and unplugged states
+showed exactly one pin change, and that pin is an input:
+`gpio-11` = `rk817_dc_det` (`dc_det_gpio = <0x5c 0x0b 0x00>`, active high while
+charging), which is how `ac/online` is derived.
+
+Consequence: when the charger is plugged in, both LEDs light — the power LED in
+its selected colour and the charge LED in red. If the user has selected red as
+the power colour, the result is two red LEDs and a visibly brighter indicator.
+
+An earlier interpretation in this session, that `gpio-77` itself tracked charge
+state, was wrong; a later statement that the device has no charge indicator at
+all was also wrong. The charge indicator exists, but it is hardware and
+invisible to software.
 
 `gpio-17` is **not** claimed, so the earlier erroneous `heartbeat` assignment
 has not regressed.

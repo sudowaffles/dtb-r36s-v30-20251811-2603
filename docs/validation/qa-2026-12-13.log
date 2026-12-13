@@ -68,3 +68,16 @@ Charge indication: NONE. Daemon never reads ac/online.
   Earlier "hi->lo during charge" was the daemon normalising to selected colour,
   NOT a charge signal. Previous interpretation withdrawn.
 Corrections applied: AGENTS.md, README.md, docs/hardware-notes.md, qa report QA-M05
+
+=== Two-LED model confirmed 2026-12-13 ===
+GPIO snapshot/diff charging (ac=1) vs unplugged (ac=0), 28 pins:
+  only change: gpio-11 hi (charging) -> lo (unplugged)
+  gpio-11 = rk817_dc_det, INPUT (dc_det_gpio = <0x5c 0x0b 0x00>, active high)
+  => no GPIO drives any LED; ac/online derives from this input
+No second LED node in DTB (gpio_leds is gpio-77 itself, led-gpio = <0xbb 0x0d 0x00>).
+Stock DTB declares led-low-color = "blue"; the physical low colour is GREEN.
+Final model:
+  1. Power LED, bicolor, gpio-77, userspace: 1=red, 0=green, default green
+  2. Charge LED, red, HARDWARE, lights whenever DC present, no software control
+User observation consistent: plugged = selected colour + red charge LED (2 lit).
+Corrections: AGENTS.md, README.md, hardware-notes.md, qa report QA-M05.
