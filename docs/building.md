@@ -69,14 +69,18 @@ The preprocessed DTS is kept so you can inspect the expanded source. The DTB is 
 Equivalent raw commands, if `make` is unavailable:
 
 ```bash
+tmp="$(mktemp -d)"
+
 cpp -nostdinc -I src/vendor -I src/vendor/include -undef -D__DTS__ \
     -x assembler-with-cpp src/rk3326-r36s-v30-2603.dts \
-    -o /tmp/opencode/board.pre.dts
+    -o "$tmp/board.pre.dts"
 
-dtc -I dts -O dtb -o /tmp/opencode/board.dtb /tmp/opencode/board.pre.dts
+dtc -I dts -O dtb -o "$tmp/board.dtb" "$tmp/board.pre.dts"
 
-dtc -I dtb -O dts -o /tmp/opencode/check.dts /tmp/opencode/board.dtb
+dtc -I dtb -O dts -o "$tmp/check.dts" "$tmp/board.dtb"
 ```
+
+Remove the temporary directory with `rm -rf "$tmp"` when you are done.
 
 Do not hand-edit a decompiled DTB and recompile it as the primary workflow. Phandles and raw arrays break. Author the source, compile, then compare with `diff -u`.
 
@@ -86,7 +90,7 @@ Do not hand-edit a decompiled DTB and recompile it as the primary workflow. Phan
 make check
 ```
 
-`scripts/check.sh` decompiles the DTB and asserts the release contract. It currently checks, among other things:
+`scripts/check.sh` decompiles the DTB and asserts the release contract. The decompiled copy and `dtc` stderr go to `$TMPDIR` (default `/tmp`) and are removed on exit, so `build/` keeps only the preprocessed DTS and the DTB. It currently checks, among other things:
 
 - model string and root compatible
 - `simple-panel-dsi`, 29 MHz panel clock, panel reset GPIO

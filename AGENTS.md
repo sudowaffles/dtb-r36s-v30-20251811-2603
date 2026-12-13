@@ -26,7 +26,7 @@
 - `make patcher-dryrun` runs the official patcher on a temp copy. `CONFIRM=yes make install` backs up `/boot` first; without `CONFIRM` it is a dry run.
 - U-Boot DTB is separate: `scripts/uboot-60hz.sh` then `CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb`. It changes only panel timing.
 - Validation helpers: `make validate`, `scripts/cold-boot-report.sh`, `scripts/suspend-report.sh`; raw logs live in `docs/validation/`.
-- Use `/tmp/opencode` for scratch and decompiled files; it is the approved temp dir.
+- Use `$TMPDIR` (or `/tmp`) for scratch and decompiled files.
 
 ## Reference DTB map (avoid mixing them up)
 - The archived reference DTBs were removed to keep the repo small. The stock V30 DTB remains the baseline and the only trusted reference.

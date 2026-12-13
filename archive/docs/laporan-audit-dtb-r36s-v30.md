@@ -486,16 +486,16 @@ cat /sys/class/devfreq/dmc/trans_stat
 | `/home/ark/r36s-v30-hardware-reference.md` | power rails, GPIO map, panel |
 | `/tmp/stock_v30.dts` | decompile DTB stok V30 |
 | `/tmp/stock_v30_nodes.dts` | node joypad/backlight/battery/reserved-memory/LDO5/LDO6 |
-| `/tmp/opencode/fdt.dts` | decompile DTB aktif |
-| `/tmp/opencode/clk_summary_filtered.txt` | snapshot clock vop/dsi/mmc/i2s/ddr |
-| `/tmp/opencode/wakeup_sources.txt` | snapshot wakeup sources |
-| `/tmp/opencode/audio_gpio116_test2.log` | uji speaker + GPIO116 |
-| `/tmp/opencode/hpjack_test2.log` | monitor Headphone Jack/GPIO86 |
-| `/tmp/opencode/hp_gpio_scan.log` | scan semua GPIO saat colok/cabut |
-| `/tmp/opencode/evtest_hp.log` | evtest event1 |
-| `/tmp/opencode/suspend_window.txt` | window suspend→resume |
-| `/tmp/opencode/dmesg_after_resume.txt` | 50 baris terakhir setelah resume |
-| `/tmp/opencode/saradc_samples.txt` | 30 sampel SARADC |
+| `/tmp/fdt.dts` | decompile DTB aktif |
+| `/tmp/clk_summary_filtered.txt` | snapshot clock vop/dsi/mmc/i2s/ddr |
+| `/tmp/wakeup_sources.txt` | snapshot wakeup sources |
+| `/tmp/audio_gpio116_test2.log` | uji speaker + GPIO116 |
+| `/tmp/hpjack_test2.log` | monitor Headphone Jack/GPIO86 |
+| `/tmp/hp_gpio_scan.log` | scan semua GPIO saat colok/cabut |
+| `/tmp/evtest_hp.log` | evtest event1 |
+| `/tmp/suspend_window.txt` | window suspend→resume |
+| `/tmp/dmesg_after_resume.txt` | 50 baris terakhir setelah resume |
+| `/tmp/saradc_samples.txt` | 30 sampel SARADC |
 
 ### Referensi
 
