@@ -267,10 +267,10 @@
 	leds: gpio_leds {
 		compatible = "gpio-leds";
 
-		/* GPIO77: bicolor LED, driven from userspace (1=red, 0=blue) */
+		/* GPIO77: bicolor LED, driven from userspace (1=red, 0=green) */
 		led-gpio = <&gpio2 RK_PB5 GPIO_ACTIVE_HIGH>;
 		led-high-color = "red";
-		led-low-color = "blue";
+		led-low-color = "green";
 	};
 
 	backlight: backlight {
