@@ -1,5 +1,9 @@
 # R36S V30 Hardware Notes
 
+Short fact sheet used during development. See [hardware-reference.md](hardware-reference.md)
+for the full reference and [qa-report-r36s-v30.md](qa-report-r36s-v30.md) for
+the release evidence.
+
 Facts below are marked `[verified]` when observed from the running device or from
 the stock 2603 DTB. `[assumption]` marks engineering decisions that still need a
 hardware test before release.
@@ -11,7 +15,9 @@ hardware test before release.
 - `[verified]` Stock 2603 DTB: 29 MHz, 46/2/44, 165/2/14, 59.94 Hz.
 - `[verified]` Previous active DTB: 58 MHz, 300/200/300, 17/5/13, 78.2 Hz.
 - `[verified]` The 763-byte init sequence is identical in stock and active DTBs.
-- `[assumption]` 60 Hz is the safe default; 78 Hz is opt-in only.
+- `[verified]` 60 Hz is the validated default: 10/10 final cold boots and 3/3
+  RTC-wake suspend cycles. The 78 Hz profile is opt-in only and currently
+  unvalidated.
 
 ## Power
 
@@ -43,21 +49,28 @@ hardware test before release.
 
 - `[verified]` Root is SD on `mmc0`, SDR104, 150 MHz, 4-bit, 1.8 V.
 - `[verified]` No eMMC and no SPI NOR.
-- `[assumption]` Restoring `uboot_mode` on LDO5/LDO6 and 3.3 V `vcc_sd` improves
-  compatibility with cards that need a 3.3 V init.
+- `[verified]` `vccio_sd` and `vcc_sd` carry `uboot_mode` (1.8–3.3 V) and
+  `vcc_sd` runs at 3.3 V.
+- `[assumption]` The restored U-Boot 3.3 V sequence improves compatibility with
+  cards that need a 3.3 V init. One SanDisk 64 GB card was tested; a wider card
+  matrix is still pending.
 
 ## Compatibility contracts
 
 - `[verified]` `model` is exposed as `/proc/cpuinfo Hardware`.
-- `[verified]` dArkOS RE matches that string against `r36_devices.ini`; the stock
-  model `R36S-V30 2025-11-18 2603` matches the V30 entry.
+- `[verified]` dArkOS RE matches the model string against `r36_devices.ini`; the
+  stock string `R36S-V30 2025-11-18 2603` is the one RE expects. Do not replace
+  it with a descriptive name.
 - `[verified]` The official patcher needs `opp-1296000000`, `opp-520000000`,
   `DCDC_REG2`, `rk817,battery`, and `button-adc-deadzone`.
 
 ## Decisions
 
-- `[assumption]` Default panel profile: 60 Hz / 29 MHz.
-- `[assumption]` CPU voltage ceiling: 1.35 V; the official patcher may raise it
-  to 1.4 V for overclocking.
-- `[assumption]` Battery: 3380 mAh, 3300 mV cutoff, stock 2603 OCV curve.
-- `[assumption]` Model string: stock V30 string for RE hardware detection.
+- `[verified]` Default panel profile: 60 Hz / 29 MHz.
+- `[verified]` CPU voltage ceiling: 1.35 V; the official patcher may raise it
+  to 1.4 V for overclocking. The CPU policy itself is capped at 1296 MHz by
+  `darkosen-oc`, not by the DTB.
+- `[verified]` Battery: 3380 mAh, 3300 mV cutoff, stock 2603 OCV curve.
+- `[verified]` Model string: stock V30 string for RE hardware detection.
+- `[verified]` Battery percentage accuracy is a vendor-kernel limitation and is
+  out of scope for this DTB. See [battery-gauge.md](battery-gauge.md).
