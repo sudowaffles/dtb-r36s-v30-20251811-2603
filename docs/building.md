@@ -167,14 +167,14 @@ The kernel DTB and the U-Boot DTB are separate. The U-Boot file controls the boo
 
 ```bash
 scripts/uboot-60hz.sh
-CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb
+CONFIRM=yes scripts/install-uboot.sh
 ```
 
-- `uboot-60hz.sh` copies the shipped U-Boot DTB and changes only the panel timing properties (clock, porches, sync lengths, and pixel clock polarity). The init sequence, phandles, backlight, and regulators are untouched.
+- `uboot-60hz.sh` copies the shipped U-Boot DTB, changes only the panel timing properties (clock, porches, sync lengths, and pixel clock polarity), and writes `build/rg351mp-uboot.dtb`. The init sequence, phandles, backlight, and regulators are untouched.
 - `install-uboot.sh` backs up `/boot/rg351mp-uboot.dtb` and writes the new file.
 - The card file must keep the name `rg351mp-uboot.dtb`.
 
-Optional but recommended for a clean single-mode boot: the kernel and U-Boot then run the same 29 MHz timing.
+The validated setup uses both DTBs with the same 29 MHz timing, so the boot logo does not switch mode when Linux starts.
 
 ## Install the reference boot.ini
 
@@ -242,6 +242,6 @@ The release QA compared the deployed files with the repository artifacts:
 | Artifact | MD5 |
 |---|---|
 | `build/rk3326-r36s-linux.dtb` | `c2413bf62ee5994c6acc16451f279b70` |
-| `build/rg351mp-uboot-60hz.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
+| `build/rg351mp-uboot.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
 
 A rebuild with the pinned vendor tree and `dtc 1.7.2` should reproduce the same DTB content. The deployed files were byte-identical to the repository artifacts. A different `dtc` version may reorder or re-encode properties and change the hash without changing behaviour; compare with `make diff` rather than relying on the hash alone.

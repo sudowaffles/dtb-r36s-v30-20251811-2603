@@ -14,7 +14,7 @@ Firmware under test: dArkOSen
 | Build artifact match | byte-identical to `build/rk3326-r36s-linux.dtb` |
 | U-Boot DTB tested | `/boot/rg351mp-uboot.dtb` |
 | U-Boot DTB md5 | `37f12e8af0c3648ea6133d1601d53875` |
-| Build artifact match | byte-identical to `build/rg351mp-uboot-60hz.dtb` |
+| Build artifact match | byte-identical to `build/rg351mp-uboot.dtb` |
 | Repo HEAD | `b6640d5` (clean tree) |
 | Build source | `src/rk3326-r36s-v30-2603.dts` (vendor DTSI pinned in `vendor.lock`) |
 | SD card | `SB64G`, manfid `0x03` (SanDisk), mmc0 SDR104 |

@@ -27,7 +27,7 @@ All runtime checks are read-only.
 | Boot config | `boot.ini` | loads the kernel DTB by exact file name |
 | Stock DTB MD5 | `a5e03533b03de7206364f8339581b4b1` | `/boot/dtb/r36s/R36S-V30 2025-18-11 2603/` |
 | Project DTB MD5 | `c2413bf62ee5994c6acc16451f279b70` | `build/rk3326-r36s-linux.dtb` |
-| Project U-Boot MD5 | `37f12e8af0c3648ea6133d1601d53875` | `build/rg351mp-uboot-60hz.dtb` |
+| Project U-Boot MD5 | `37f12e8af0c3648ea6133d1601d53875` | `build/rg351mp-uboot.dtb` |
 
 ### 1.1 `boot.ini` file-name contract
 

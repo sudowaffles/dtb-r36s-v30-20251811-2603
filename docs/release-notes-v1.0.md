@@ -10,15 +10,18 @@ Status: GO FOR RELEASE (QA sign-off)
 | File | Required | MD5 |
 |---|---|---|
 | `rk3326-r36s-linux.dtb` | Yes | `c2413bf62ee5994c6acc16451f279b70` |
-| `rg351mp-uboot-60hz.dtb` | Optional | `37f12e8af0c3648ea6133d1601d53875` |
+| `rg351mp-uboot.dtb` | Yes | `37f12e8af0c3648ea6133d1601d53875` |
+| `boot.ini` | Yes, for dArkOSen | `a5c0969f8715444c2849657e75537c84` |
 
-QA was performed on kernel `70cb8885` + U-Boot `37f12e8a`, and both deployed files matched the build artifacts. A post-QA source correction changed one unused string, `led-low-color`, from `blue` to `green`; the current kernel hash is `c2413bf6`. All compile and patcher checks pass, and `make diff` against the QA binary shows only that string.
+QA was performed on kernel `70cb8885` + U-Boot `37f12e8a`, and both deployed DTBs matched the build artifacts. A post-QA source correction changed one unused string, `led-low-color`, from `blue` to `green`; the current kernel hash is `c2413bf6`. All compile and patcher checks pass, and `make diff` against the QA binary shows only that string.
 
-Reference stock file for rollback:
+Reference stock files for rollback:
 
 | File | MD5 |
 |---|---|
 | `dtb/r36s/R36S-V30 2025-18-11 2603/rk3326-r36s-linux.dtb` | `a5e03533b03de7206364f8339581b4b1` |
+| `dtb/r36s/R36S-V30 2025-18-11 2603/rg351mp-uboot.dtb` | `ea8d84c15ffb1c788b31fda245aa1393` |
+| `dtb/r36s/R36S-V30 2025-18-11 2603/boot.ini` | `c54fdc8334d648ca18b976f5351ce317` |
 
 ## What changed
 
@@ -105,12 +108,11 @@ Raw logs: `docs/validation/`. Full report: `docs/qa-report-r36s-v30.md`.
 
 ## Upgrade notes
 
-1. Back up `rk3326-r36s-linux.dtb` to `.bak` and keep a copy off the SD card.
-2. Keep the name `rk3326-r36s-linux.dtb`; `boot.ini` loads it by name.
-3. Copy the new DTB to the `BOOT` partition and overwrite.
-4. Optional: replace `rg351mp-uboot.dtb` with `rg351mp-uboot-60hz.dtb` (rename to `rg351mp-uboot.dtb`).
-5. Do not install `boot/boot.ini` unless its `root=` line matches your image.
-6. Reboot and verify:
+1. Back up `rk3326-r36s-linux.dtb`, `rg351mp-uboot.dtb`, and `boot.ini` to `.bak`, and keep copies off the SD card.
+2. Keep the names `rk3326-r36s-linux.dtb` and `rg351mp-uboot.dtb`; `boot.ini` loads the kernel DTB by name.
+3. Copy all three new files to the `BOOT` partition and overwrite the old ones.
+4. If your image uses a different `root=`, keep your own `boot.ini` instead of the reference file.
+5. Reboot and verify:
 
    ```bash
    md5sum /boot/rk3326-r36s-linux.dtb
@@ -122,7 +124,7 @@ Raw logs: `docs/validation/`. Full report: `docs/qa-report-r36s-v30.md`.
 
 ## Rollback
 
-Restore `rk3326-r36s-linux.dtb.bak` and, if changed, `rg351mp-uboot.dtb.bak`. Without a backup, use the stock file path listed above. See [troubleshooting.md](troubleshooting.md).
+Restore `rk3326-r36s-linux.dtb.bak`, `rg351mp-uboot.dtb.bak`, and `boot.ini.bak`. Without backups, use the stock files from the card's `dtb/r36s/` folder. See [troubleshooting.md](troubleshooting.md).
 
 ## Scope and license
 

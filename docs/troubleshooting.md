@@ -15,7 +15,7 @@ Board covered: R36S V30, 2025-11-18, PCB lot 2603.
 | OS boots but there is no sound | Audio routing, mixer, or jack state |
 | Device does not power on at all | Battery, charger, or card — not the DTB |
 
-If you changed the U-Boot DTB as well, restore both files before debugging further.
+If you changed the U-Boot DTB or `boot.ini`, restore them too before debugging further.
 
 ## Restore your backup
 
@@ -26,7 +26,8 @@ You need a computer or phone that can write to the FAT32 `BOOT` partition.
 3. Rename or delete `rk3326-r36s-linux.dtb`.
 4. Rename `rk3326-r36s-linux.dtb.bak` to `rk3326-r36s-linux.dtb`.
 5. If you changed it, rename `rg351mp-uboot.dtb.bak` to `rg351mp-uboot.dtb`.
-6. Eject safely, insert the card, and power on.
+6. If you changed it, rename `boot.ini.bak` to `boot.ini`.
+7. Eject safely, insert the card, and power on.
 
 Verify the restored file:
 
@@ -37,18 +38,20 @@ md5sum /boot/rk3326-r36s-linux.dtb
 
 ### No backup on the card
 
-The stock card may still contain the original DTB:
+The stock card may still contain the original files:
 
 ```text
 BOOT/dtb/r36s/R36S-V30 2025-18-11 2603/rk3326-r36s-linux.dtb
+BOOT/dtb/r36s/R36S-V30 2025-18-11 2603/rg351mp-uboot.dtb
+BOOT/dtb/r36s/R36S-V30 2025-18-11 2603/boot.ini
 ```
 
-Copy it to the root of `BOOT` and rename it to `rk3326-r36s-linux.dtb`. Its MD5 should be `a5e03533…`.
+Copy them to the root of `BOOT` with the same names. The kernel MD5 should be `a5e03533…`.
 
 If that folder is not present and you have no copy anywhere, re-flash the CFW image. Do not keep trying DTBs from other R36S revisions.
 
 > [!CAUTION]
-> A bad U-Boot DTB can stop the console before Linux starts. If the screen never shows a logo, restore `rg351mp-uboot.dtb.bak` first.
+> A bad U-Boot DTB or `boot.ini` can stop the console before Linux starts. If the screen never shows a logo, restore `rg351mp-uboot.dtb.bak` and `boot.ini.bak` first.
 
 ## Black screen after boot
 
@@ -57,7 +60,7 @@ Work through these in order:
 1. **Wait 30 seconds.** First boot after a DTB change can take longer than usual.
 2. **Charge for 30 minutes.** A low battery can look like a dead device. Use a known-good charger and cable.
 3. **Check the file name.** The card must contain `rk3326-r36s-linux.dtb`, spelled exactly, in the root of `BOOT`.
-4. **Check that you copied the kernel DTB.** If you copied `rg351mp-uboot-60hz.dtb` over the kernel name, the kernel cannot use it.
+4. **Check that you copied the kernel DTB.** If you copied the U-Boot DTB over the kernel name, the kernel cannot use it.
 5. **Restore the backup.** If the stock DTB also gives a black screen, the problem is the card image or the hardware, not this DTB.
 6. **Check the panel.** This DTB is for NV3051D. A different panel needs a different timing.
 

@@ -24,7 +24,7 @@
   ```
 - Vendor DTSI is pinned in `vendor.lock`; `bash scripts/fetch-vendor.sh` refetches it. Exact source: `djparentx/rg351-kernel-dArkOSen`, branch `rg351`. RE: `southoz/dArkOSRE-R36`. Images: `djparentx/dArkOSen-R36S`.
 - `make patcher-dryrun` runs the official patcher on a temp copy. `CONFIRM=yes make install` backs up `/boot` first; without `CONFIRM` it is a dry run.
-- U-Boot DTB is separate: `scripts/uboot-60hz.sh` then `CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot-60hz.dtb`. It changes only panel timing.
+- U-Boot DTB is separate: `scripts/uboot-60hz.sh` then `CONFIRM=yes scripts/install-uboot.sh build/rg351mp-uboot.dtb`. It changes only panel timing.
 - Validation helpers: `make validate`, `scripts/cold-boot-report.sh`, `scripts/suspend-report.sh`; raw logs live in `docs/validation/`.
 - Use `$TMPDIR` (or `/tmp`) for scratch and decompiled files.
 

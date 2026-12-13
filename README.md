@@ -19,21 +19,21 @@ A DTB is a small file that tells Linux how the hardware is wired: which screen i
 | File | Needed? | What it is | Name on the card | MD5 |
 |---|---|---|---|---|
 | `rk3326-r36s-linux.dtb` | Yes | Kernel DTB: screen, sound, SD, battery | `rk3326-r36s-linux.dtb` | `c2413bf62ee5994c6acc16451f279b70` |
-| `rg351mp-uboot-60hz.dtb` | Optional | U-Boot DTB: boot logo timing | `rg351mp-uboot.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
-| `boot/boot.ini` | Optional, reference | Tells U-Boot which DTB to load | `boot.ini` | `a5c0969f8715444c2849657e75537c84` |
+| `rg351mp-uboot.dtb` | Yes | U-Boot DTB: boot logo timing | `rg351mp-uboot.dtb` | `37f12e8af0c3648ea6133d1601d53875` |
+| `boot/boot.ini` | Yes, for dArkOSen | Tells U-Boot which DTB to load | `boot.ini` | `a5c0969f8715444c2849657e75537c84` |
 
-`boot/boot.ini` already loads `rk3326-r36s-linux.dtb`:
+Copy all three files into `BOOT`. The reference `boot.ini` already loads `rk3326-r36s-linux.dtb`:
 
 ```text
 load mmc 1:1 ${dtb_loadaddr} rk3326-r36s-linux.dtb
 ```
 
-Keep that name the same as the DTB file you install. `make bootini-check` checks it for you.
+Keep that name the same as the kernel DTB you install. `make bootini-check` checks it for you.
 
 > [!NOTE]
-> `boot/boot.ini` is a reference copy for dArkOSen (`root=/dev/mmcblk0p2`). Only use it if your card's `boot.ini` is missing or points at the wrong DTB. If your image uses a different `root=`, keep your own file.
+> `boot/boot.ini` is the dArkOSen reference (`root=/dev/mmcblk0p2`). If your image uses a different `root=`, keep your own `boot.ini` instead.
 
-You can use the file from the release, or build the same DTB with `make dtb`. On the card, the U-Boot file must be renamed to `rg351mp-uboot.dtb` (see [U-Boot DTB](#u-boot-dtb-optional)).
+The release files already use the final names, so nothing needs to be renamed. If you build from source, `make dtb` produces the kernel DTB and `scripts/uboot-60hz.sh` produces `build/rg351mp-uboot.dtb`.
 
 QA signed off build `70cb8885`. The current build is `c2413bf6`; the only difference is the LED label (`blue` → `green`), which has no run-time consumer. All build and patcher checks pass. dArkOS RE uses the same kernel, but run-time testing on RE is still pending.
 
@@ -91,16 +91,17 @@ Some V30 cards shipped with an older 78 Hz DTB that had several problems. This D
 ## Install
 
 > [!CAUTION]
-> Back up both original DTBs before you copy anything:
+> Back up all three original files before you copy anything:
 >
 > - `rk3326-r36s-linux.dtb` — kernel DTB
 > - `rg351mp-uboot.dtb` — U-Boot DTB (boot logo)
+> - `boot.ini` — U-Boot boot config
 >
-> Save each one as `.bak`, and keep a copy on your computer or phone. If the new file fails, these backups are your way back.
+> Save each one as `.bak`, and keep a copy on your computer or phone. If the new files fail, these backups are your way back.
 
 The normal path only needs a file manager. The `BOOT` partition is FAT32, so Windows, macOS, Linux, and Android can all write to it.
 
-### Step 1 — Back up both original DTBs
+### Step 1 — Back up all three files
 
 Do this first. It is the same on every operating system.
 
@@ -109,22 +110,28 @@ Do this first. It is the same on every operating system.
 3. Open the `BOOT` partition.
 4. Copy `rk3326-r36s-linux.dtb`, then rename the copy to `rk3326-r36s-linux.dtb.bak`.
 5. Copy `rg351mp-uboot.dtb`, then rename the copy to `rg351mp-uboot.dtb.bak`.
-6. Copy both `.bak` files to your computer or phone.
-7. Eject the card safely.
+6. Copy `boot.ini`, then rename the copy to `boot.ini.bak`.
+7. Copy all three `.bak` files to your computer or phone.
+
+**Don't eject. Continue to Step 2.**
 
 > [!NOTE]
 > Copy, don't move. Keep the originals in `BOOT` until the new files are ready.
 
 If your computer hides file extensions, turn them on first. On Windows: **View → Show → File name extensions**.
 
-### Step 2 — Copy the new kernel DTB
+### Step 2 — Copy the three new files
 
-Insert the card again. How you open `BOOT` depends on your OS. Linux terminal users can skip the second insert and do both steps in one mount.
+The card is still connected. Copy these into `BOOT` and replace the old files:
+
+- `rk3326-r36s-linux.dtb`
+- `rg351mp-uboot.dtb`
+- `boot.ini`
 
 #### Windows, macOS, or Android
 
 1. Open the `BOOT` partition in your file manager.
-2. Copy the new `rk3326-r36s-linux.dtb` into `BOOT` and replace the old file.
+2. Copy the three files into `BOOT` and replace the old ones.
 3. Eject the card safely.
 4. Put the card back in the console.
 
@@ -138,34 +145,49 @@ Insert the card again. How you open `BOOT` depends on your OS. Linux terminal us
 
 With a file manager, use the same steps as above.
 
-With a terminal, back up and copy in one mount:
+With a terminal, back up and copy everything in one mount:
 
 ```bash
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
 sudo mkdir -p /mnt/r36s-boot
 sudo mount /dev/disk/by-label/BOOT /mnt/r36s-boot
 
-# Back up the kernel DTB
+# Back up the three original files
 sudo cp -v /mnt/r36s-boot/rk3326-r36s-linux.dtb \
            /mnt/r36s-boot/rk3326-r36s-linux.dtb.bak
+sudo cp -v /mnt/r36s-boot/rg351mp-uboot.dtb \
+           /mnt/r36s-boot/rg351mp-uboot.dtb.bak
+sudo cp -v /mnt/r36s-boot/boot.ini /mnt/r36s-boot/boot.ini.bak
 
-# Copy the new kernel DTB
+# Copy the three new files (adjust these paths for your download)
 sudo cp -v rk3326-r36s-linux.dtb /mnt/r36s-boot/
+sudo cp -v rg351mp-uboot.dtb /mnt/r36s-boot/
+sudo cp -v boot.ini /mnt/r36s-boot/boot.ini
 
 sync
 sudo umount /mnt/r36s-boot
 ```
 
+From this repository, the three files are `build/rk3326-r36s-linux.dtb`, `build/rg351mp-uboot.dtb`, and `boot/boot.ini`.
+
 If `by-label/BOOT` is ambiguous, use the device name from `lsblk` (for example `/dev/sdb1`).
 
-### Step 3 — Keep the exact name
+### Step 3 — Check the names
 
-> [!IMPORTANT]
-> Do not rename the installed kernel DTB. U-Boot loads it by name from `boot.ini`:
-> `load mmc 1:1 ${dtb_loadaddr} rk3326-r36s-linux.dtb`
-> A missing name stops the boot at U-Boot. A different name boots a different file.
+- The kernel DTB must stay `rk3326-r36s-linux.dtb`.
+- The U-Boot DTB must stay `rg351mp-uboot.dtb`.
+- `boot.ini` must load the kernel DTB by the same name:
 
-If you already renamed it, edit that one line in `boot.ini` to match, or rename the file back. `rg351mp-uboot.dtb` is read by the bootloader itself and is **not** listed in `boot.ini`.
+```text
+load mmc 1:1 ${dtb_loadaddr} rk3326-r36s-linux.dtb
+```
+
+If you renamed the kernel DTB, edit that line in `boot.ini` to match, or rename the file back. `make bootini-check` verifies the pair.
+
+> [!WARNING]
+> `boot.ini` is set up for dArkOSen (`root=/dev/mmcblk0p2`). If your image uses a different `root=`, keep your own `boot.ini` instead of the reference file.
+>
+> If the console will not boot after replacing the U-Boot DTB or `boot.ini`, restore `rg351mp-uboot.dtb.bak` and `boot.ini.bak` from Step 1.
 
 ### Step 4 — Boot and check
 
@@ -190,17 +212,6 @@ On Windows, without booting the console:
 ```bat
 certutil -hashfile rk3326-r36s-linux.dtb MD5
 ```
-
-### U-Boot DTB (optional)
-
-Step 1 already backed up `rg351mp-uboot.dtb`.
-
-1. Copy `rg351mp-uboot-60hz.dtb` into `BOOT`.
-2. Rename the copy to exactly `rg351mp-uboot.dtb`, replacing the original.
-3. Reboot and watch the logo.
-
-> [!WARNING]
-> Do not copy the kernel DTB over the U-Boot name, or the U-Boot file over the kernel name. They are different files. If the console stops booting after a U-Boot change, restore `rg351mp-uboot.dtb.bak`.
 
 If the console will not boot, see [Troubleshooting and recovery](#troubleshooting-and-recovery).
 
@@ -228,7 +239,7 @@ These are limits of the board or the vendor kernel. Editing the DTB will not fix
 | Problem | First thing to try |
 |---|---|
 | Black screen after boot | Wait 30 seconds. If nothing, charge for 30 minutes and retry. Then restore `rk3326-r36s-linux.dtb.bak`. |
-| Black screen after a U-Boot change | Restore `rg351mp-uboot.dtb.bak`. |
+| Black screen after a U-Boot or `boot.ini` change | Restore `rg351mp-uboot.dtb.bak` and `boot.ini.bak`. |
 | Boot stops at U-Boot | The name in `boot.ini` does not match the file. Keep the DTB named `rk3326-r36s-linux.dtb`, or fix the line. |
 | No sound | Raise the volume, plug and unplug headphones, reboot. Do not add `spk-ctl-gpios`. |
 | Headphones do not switch in the UI | Known limitation. The jack still mutes the speaker by itself. |
@@ -243,17 +254,20 @@ These are limits of the board or the vendor kernel. Editing the DTB will not fix
 3. Delete or rename the new `rk3326-r36s-linux.dtb`.
 4. Rename `rk3326-r36s-linux.dtb.bak` back to `rk3326-r36s-linux.dtb`.
 5. If needed, rename `rg351mp-uboot.dtb.bak` back to `rg351mp-uboot.dtb`.
-6. Eject, then boot.
+6. If needed, rename `boot.ini.bak` back to `boot.ini`.
+7. Eject, then boot.
 
 ### If you have no backup
 
-The stock card may still contain the original at:
+The stock card may still contain the original files at:
 
 ```text
 dtb/r36s/R36S-V30 2025-18-11 2603/rk3326-r36s-linux.dtb
+dtb/r36s/R36S-V30 2025-18-11 2603/rg351mp-uboot.dtb
+dtb/r36s/R36S-V30 2025-18-11 2603/boot.ini
 ```
 
-Its MD5 should be `a5e03533…`. Copy it to `BOOT`, rename it to `rk3326-r36s-linux.dtb`, and boot.
+The kernel MD5 should be `a5e03533…`. Copy the files to `BOOT` with the same names, then boot.
 
 > [!CAUTION]
 > If the console does not respond at all, do not keep trying random DTBs from other R36S variants. Re-flash the CFW image instead, then restore your settings.
